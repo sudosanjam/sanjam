@@ -1,6 +1,6 @@
 # Sanjam Bhardwaj — Cybersecurity Portfolio & Interactive CV
 
-A high-performance, responsive personal cybersecurity portfolio website for **Sanjam Bhardwaj**, designed with a modern SOC/Linux terminal aesthetic and deployed as a static website on **GitHub Pages** (`https://sudosanjam.github.io`).
+A high-performance, responsive personal cybersecurity portfolio website for **Sanjam Bhardwaj**, designed with a modern SOC/Linux terminal aesthetic and deployed as a static website on **Vercel** (`(https://sudosanjam.vercel.app/)`).
 
 ---
 
@@ -85,48 +85,6 @@ npm run preview
 
 ---
 
-## ✏️ How to Edit Information
-
-All portfolio content is decoupled into the `src/data/` directory so you don't have to touch complex React code to update your info:
-
-### 1. Your Configured Email Address
-- Configured as `mailto:sanjambhardwaj3@gmail.com` across `Hero.jsx`, `Contact.jsx`, and `Footer.jsx`.
-
-### 2. Updating Experiences
-- Open [`src/data/experience.js`](src/data/experience.js).
-- Add, remove, or modify experience entries in the `experiences` array.
-- Update milestones in `experienceProgression`.
-
-### 3. Adding or Updating Projects
-- Open [`src/data/projects.js`](src/data/projects.js).
-- Add new items to the `projects` array.
-- Set `hasGithub: true` and provide `githubUrl` if a public repository exists; set `hasGithub: false` for offline/hardware laboratory prototypes.
-
-### 4. Editing Certifications
-- Open [`src/data/certifications.js`](src/data/certifications.js).
-- Edit `primaryCertifications` for the top 4 2x2 grid.
-- Edit `additionalTraining` for the collapsible coursework section.
-
-### 5. Modifying Technical Skills & Arsenal
-- Open [`src/data/skills.js`](src/data/skills.js).
-- Update `securityFocusAreas` or `securityArsenal` arrays.
-
-### 6. Updating Research Publications
-- Open [`src/data/research.js`](src/data/research.js).
-- Update paper titles, publisher details, abstracts, or area tags.
-
-### 7. Customizing Colors
-- Open [`tailwind.config.js`](tailwind.config.js).
-- Modify the `cyber` color definitions:
-  - `bg`: Background (`#080A0F`)
-  - `surface`: Surface (`#0D1117`)
-  - `accent`: Primary cyan (`#00D9FF`)
-  - `green`: Status green (`#00E676`)
-  - `warning`: Amber (`#FFB000`)
-  - `critical`: Red (`#FF4D4D`)
-
----
-
 ## 🖥️ How the Interactive Terminal Works
 
 The terminal sandbox in the Hero section (`src/components/Terminal.jsx`) is a simulated frontend command line that provides rich in-terminal outputs without jumping away from the current view.
@@ -144,20 +102,6 @@ The terminal sandbox in the Hero section (`src/components/Terminal.jsx`) is a si
 - `github`: Displays public repository links
 - `contact`: Displays email (`sanjambhardwaj3@gmail.com`), LinkedIn, and contact info
 - `clear`: Clears the terminal screen output
-
----
-
-## 🌐 Deploying to GitHub Pages (`sudosanjam.github.io`)
-
-### Method 1: Using GitHub Actions (Recommended)
-1. Push this repository to `https://github.com/sudosanjam/sudosanjam.github.io`.
-2. Go to repository **Settings** → **Pages**.
-3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-4. GitHub will automatically run the static build and publish the website to `https://sudosanjam.github.io`.
-
-### Method 2: Manual Deploy via `gh-pages` Branch
-1. Run `npm run build`.
-2. Push the contents of the `dist/` directory to the `main` (or `gh-pages`) branch of `sudosanjam.github.io`.
 
 ---
 
