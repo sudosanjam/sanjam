@@ -1,5 +1,16 @@
 import React from 'react';
-import { Shield, Terminal, Network, Cpu, CheckCircle2, Binary } from 'lucide-react';
+import { Shield, Terminal, Network, Cpu, CheckCircle2, Binary, Database, Code, Globe, Lock } from 'lucide-react';
+
+const HIGHLIGHT_POINTS = [
+  { icon: Shield, text: "Security Engineering, Ethical Hacking, Secure Systems & Applied Cryptography" },
+  { icon: Terminal, text: "Linux administration, Bash automation, system utilities, logs, processes & permissions" },
+  { icon: Network, text: "Computer Networks, TCP/IP, DNS, DHCP, HTTP/HTTPS, TLS & routing protocols" },
+  { icon: Code, text: "Building security tools & automation scripts using Python and Bash" },
+  { icon: Lock, text: "Threat Hunting, Digital Forensics, Incident Response & Malware Analysis" },
+  { icon: Globe, text: "Packet analysis & network debugging using Wireshark and tcpdump" },
+  { icon: Database, text: "Strong foundation in DBMS, SQL, and backend technologies" },
+  { icon: Cpu, text: "Embedded systems & security-oriented hardware research using ESP32 & microcontrollers" }
+];
 
 export default function About() {
   return (
@@ -16,7 +27,7 @@ export default function About() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           
           {/* Main Narrative Card */}
-          <div className="lg:col-span-8 p-6 sm:p-8 rounded-xl bg-[#0D1117] border border-[#1F2937] space-y-5 flex flex-col justify-between hover:border-[#00D9FF]/30 transition-all">
+          <div className="lg:col-span-8 p-6 sm:p-8 rounded-xl bg-[#0D1117] border border-[#1F2937] space-y-6 flex flex-col justify-between hover:border-[#00D9FF]/30 transition-all">
             <div className="space-y-4">
               <div className="font-mono text-xs text-[#00D9FF] flex items-center gap-2">
                 <Terminal className="w-4 h-4" />
@@ -24,21 +35,37 @@ export default function About() {
               </div>
               
               <p className="text-base sm:text-lg text-[#E6EDF3] leading-relaxed">
-                I am a cybersecurity-focused technology student with a strong interest in security engineering, networking, Linux and practical security research. My work spans security concepts, ethical hacking, vulnerability analysis, security automation, IoT security and hands-on experimentation with software and hardware.
+                I am a cybersecurity enthusiast and security engineering student with a deep passion for understanding, building, and securing complex digital systems. My technical focus spans practical offensive and defensive security, network protocol analysis, Linux environments, database architectures, and hardware security.
               </p>
               
               <p className="text-sm sm:text-base text-[#8B949E] leading-relaxed">
-                I enjoy understanding systems from the ground up — from Linux environments and network protocols to wireless technologies, security tooling and embedded devices.
+                I explore systems from the ground up — from Linux internals, kernel drivers, and network sockets to automated threat detection, machine-learning sentinels, and embedded microcontroller firmware.
               </p>
+            </div>
+
+            {/* Structured Highlight Facets */}
+            <div className="pt-2">
+              <div className="text-xs font-mono text-[#00D9FF] uppercase tracking-wider mb-3">Key Technical Focus Areas</div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {HIGHLIGHT_POINTS.map((item, idx) => {
+                  const Icon = item.icon;
+                  return (
+                    <div key={idx} className="flex items-start gap-2.5 p-2.5 rounded-lg bg-[#111820] border border-[#1F2937] text-xs font-mono text-[#E6EDF3]">
+                      <Icon className="w-4 h-4 text-[#00D9FF] flex-shrink-0 mt-0.5" />
+                      <span className="leading-snug">{item.text}</span>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
 
             {/* Philosophy quote */}
             <div className="pt-4 border-t border-[#1F2937] flex items-center justify-between font-mono text-xs text-[#8B949E]">
               <span className="text-[#00E676] flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-[#00E676]"></span>
-                CORE DISCIPLINE: SYSTEMS & SECURITY
+                CORE DISCIPLINE: SYSTEMS, SECURITY & SOFTWARE
               </span>
-              <span>NO SHORTCUTS</span>
+              <span className="text-[#00D9FF]">NO SHORTCUTS</span>
             </div>
           </div>
 
@@ -56,26 +83,34 @@ export default function About() {
                   <span className="text-[#00D9FF]">Primary</span>
                 </div>
                 <div className="p-2.5 rounded bg-[#111820] border border-[#1F2937] flex items-center justify-between">
-                  <span>Linux & Systems Administration</span>
+                  <span>Linux & System Administration</span>
                   <span className="text-[#00D9FF]">Primary</span>
                 </div>
                 <div className="p-2.5 rounded bg-[#111820] border border-[#1F2937] flex items-center justify-between">
-                  <span>Computer Networking & Protocols</span>
+                  <span>Networking & Packet Inspection</span>
                   <span className="text-[#00D9FF]">Primary</span>
+                </div>
+                <div className="p-2.5 rounded bg-[#111820] border border-[#1F2937] flex items-center justify-between">
+                  <span>Python & Bash Automation</span>
+                  <span className="text-[#00E676]">Engineering</span>
+                </div>
+                <div className="p-2.5 rounded bg-[#111820] border border-[#1F2937] flex items-center justify-between">
+                  <span>DBMS, SQL & Backend</span>
+                  <span className="text-[#00E676]">Foundation</span>
                 </div>
                 <div className="p-2.5 rounded bg-[#111820] border border-[#1F2937] flex items-center justify-between">
                   <span>Hardware & Wireless Security</span>
-                  <span className="text-[#00E676]">Research</span>
+                  <span className="text-[#8B949E]">Research</span>
                 </div>
                 <div className="p-2.5 rounded bg-[#111820] border border-[#1F2937] flex items-center justify-between">
-                  <span>Python & Bash Scripting</span>
-                  <span className="text-[#8B949E]">Tooling</span>
+                  <span>C / C++ / Java / JavaScript</span>
+                  <span className="text-[#8B949E]">Languages</span>
                 </div>
               </div>
             </div>
 
             <div className="text-[11px] font-mono text-[#8B949E] pt-2 border-t border-[#1F2937]">
-              Security-driven exploration via hands-on labs.
+              Security-driven exploration via hands-on builds and labs.
             </div>
           </div>
 

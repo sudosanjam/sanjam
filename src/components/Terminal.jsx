@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Terminal as TerminalIcon, RefreshCw, Sparkles } from 'lucide-react';
+import { Terminal as TerminalIcon, RefreshCw } from 'lucide-react';
 
 const INITIAL_OUTPUT = [
   { type: 'input', text: 'whoami' },
@@ -8,14 +8,14 @@ const INITIAL_OUTPUT = [
     content: (
       <div className="space-y-2 text-xs sm:text-sm font-mono leading-relaxed">
         <div className="text-[#00D9FF] font-bold text-base">Sanjam Bhardwaj</div>
-        <div className="text-[#8B949E]"><span className="text-[#E6EDF3] font-semibold">Role:</span> Cybersecurity Enthusiast</div>
-        <div className="text-[#8B949E]"><span className="text-[#E6EDF3] font-semibold">Focus:</span> Security Engineering · Networking · Linux · Ethical Hacking · IoT Security · Automation</div>
-        <div className="text-[#8B949E]"><span className="text-[#E6EDF3] font-semibold">Environment:</span> Kali Linux · Termux · ESP32 / RP2040 Hardware · Wireless Research</div>
+        <div className="text-[#8B949E]"><span className="text-[#E6EDF3] font-semibold">Role:</span> Cybersecurity Enthusiast & IT Student</div>
+        <div className="text-[#8B949E]"><span className="text-[#E6EDF3] font-semibold">Focus:</span> Security Engineering · Linux & Bash · Networking & DBMS · Python Automation · Wireless Research</div>
+        <div className="text-[#8B949E]"><span className="text-[#E6EDF3] font-semibold">Environment:</span> Kali Linux · Termux · Docker · ESP32 / RP2040 Hardware · 802.11 Wi-Fi Research</div>
         <div className="text-[#8B949E] flex items-center gap-2 pt-1">
           <span className="text-[#E6EDF3] font-semibold">Status:</span> 
           <span className="text-[#00E676] flex items-center gap-1.5 font-medium">
             <span className="inline-block w-2 h-2 rounded-full bg-[#00E676] animate-pulse"></span>
-            LEARNING / BUILDING
+            BUILDING / SECURING / RESEARCHING
           </span>
         </div>
       </div>
@@ -66,11 +66,14 @@ export default function Terminal() {
                 <div><span className="text-[#00E676] font-bold">skills</span></div>
                 <div className="text-[#E6EDF3]">Security domains & technical arsenal breakdown</div>
 
+                <div><span className="text-[#00E676] font-bold">projects</span></div>
+                <div className="text-[#E6EDF3]">11 cybersecurity hardware & software projects</div>
+
+                <div><span className="text-[#00E676] font-bold">github</span></div>
+                <div className="text-[#E6EDF3]">7 public GitHub repositories list & direct links</div>
+
                 <div><span className="text-[#00E676] font-bold">experience</span></div>
                 <div className="text-[#E6EDF3]">5 verified cybersecurity internships (2020–2026)</div>
-
-                <div><span className="text-[#00E676] font-bold">projects</span></div>
-                <div className="text-[#E6EDF3]">8 cybersecurity hardware & software projects</div>
 
                 <div><span className="text-[#00E676] font-bold">lab</span></div>
                 <div className="text-[#E6EDF3]">Security lab testbench & hardware topology</div>
@@ -83,9 +86,6 @@ export default function Terminal() {
 
                 <div><span className="text-[#00E676] font-bold">education</span></div>
                 <div className="text-[#E6EDF3]">Amity University B.Tech CSE details & CGPA</div>
-
-                <div><span className="text-[#00E676] font-bold">github</span></div>
-                <div className="text-[#E6EDF3]">Public GitHub repositories list & link</div>
 
                 <div><span className="text-[#00E676] font-bold">contact</span></div>
                 <div className="text-[#E6EDF3]">Email, LinkedIn, and direct inquiry channels</div>
@@ -104,10 +104,10 @@ export default function Terminal() {
           content: (
             <div className="space-y-2 text-xs sm:text-sm font-mono leading-relaxed">
               <div className="text-[#00D9FF] font-bold text-base">Sanjam Bhardwaj</div>
-              <div className="text-[#8B949E]"><span className="text-[#E6EDF3] font-semibold">Identity:</span> Cybersecurity-focused technology student & practitioner</div>
+              <div className="text-[#8B949E]"><span className="text-[#E6EDF3] font-semibold">Identity:</span> Cybersecurity Enthusiast & IT Student | Security Engineering</div>
               <div className="text-[#8B949E]"><span className="text-[#E6EDF3] font-semibold">Philosophy:</span> "Building, breaking, analyzing and securing systems."</div>
-              <div className="text-[#8B949E]"><span className="text-[#E6EDF3] font-semibold">Core Areas:</span> Security Engineering · Networking · Linux · Ethical Hacking · Wireless & Hardware Security · Automation</div>
-              <div className="text-[#8B949E]"><span className="text-[#E6EDF3] font-semibold">Tooling Stack:</span> Python, Bash, C/C++, Git, Kali Linux, Wireshark, Nmap, Burp Suite</div>
+              <div className="text-[#8B949E]"><span className="text-[#E6EDF3] font-semibold">Core Areas:</span> Security Engineering · Networking & DBMS · Linux Administration · Ethical Hacking · Wireless & Hardware Security · Automation</div>
+              <div className="text-[#8B949E]"><span className="text-[#E6EDF3] font-semibold">Tooling Stack:</span> Python, Bash, C/C++, Java, JavaScript, SQL, Docker, Kali Linux, Wireshark, Nmap, Burp Suite, VS Code, Postman</div>
               <div className="text-[#8B949E] flex items-center gap-2 pt-1">
                 <span className="text-[#E6EDF3] font-semibold">Current State:</span> 
                 <span className="text-[#00E676] flex items-center gap-1.5 font-medium">
@@ -128,12 +128,12 @@ export default function Terminal() {
             <div className="text-xs sm:text-sm font-mono text-[#8B949E] space-y-2 leading-relaxed">
               <div className="text-[#00D9FF] font-semibold pb-1 border-b border-[#1F2937]">Security Domains & Technical Arsenal:</div>
               <div className="space-y-1.5 text-xs">
-                <div><span className="text-[#00E676] font-semibold">● NETWORKING:</span> TCP/IP, DNS, DHCP, TLS, Packet Analysis, Nmap, Wireshark, tcpdump</div>
-                <div><span className="text-[#00E676] font-semibold">● OFFENSIVE SECURITY:</span> Ethical Hacking, VAPT, Enumeration, Burp Suite, Metasploit, Gobuster, SQLMap, Hydra</div>
-                <div><span className="text-[#00E676] font-semibold">● LINUX & SYSTEMS:</span> Kali Linux, Bash, grep, awk, sed, System Hardening, Logs, Administration</div>
-                <div><span className="text-[#00E676] font-semibold">● SECURITY ANALYSIS:</span> Threat Modeling, Threat Hunting, YARA, SIEM, Forensics, Malware Basics</div>
-                <div><span className="text-[#00E676] font-semibold">● SECURITY AUTOMATION:</span> Python, Bash / Shell, C / C++, Git, Workflow Scripting</div>
-                <div><span className="text-[#00E676] font-semibold">● HARDWARE & WIRELESS:</span> ESP32, ESP8266, Arduino Pro Micro, Raspberry Pi Pico, BLE, Wi-Fi, 802.11, RF</div>
+                <div><span className="text-[#00E676] font-semibold">● NETWORKING:</span> TCP/IP, DNS & DHCP, HTTP/HTTPS, TLS, Routing Fundamentals, Packet Analysis, Nmap, Wireshark, tcpdump</div>
+                <div><span className="text-[#00E676] font-semibold">● OFFENSIVE SECURITY:</span> Ethical Hacking, VAPT, Enumeration, Burp Suite, Metasploit, Gobuster, SQLMap, Hydra, NetHunter</div>
+                <div><span className="text-[#00E676] font-semibold">● LINUX & SYSTEMS:</span> Kali Linux, Bash, grep, awk, sed, Docker, Process Management, System Logs, System Hardening</div>
+                <div><span className="text-[#00E676] font-semibold">● SECURITY ANALYSIS:</span> Threat Hunting, SIEM, YARA Rules, Digital Forensics, Incident Response, Timeline Analysis, Malware Analysis</div>
+                <div><span className="text-[#00E676] font-semibold">● PROGRAMMING & BACKEND:</span> Python, Bash, C, C++, Java, JavaScript, DBMS & SQL, Git & GitHub, DSA</div>
+                <div><span className="text-[#00E676] font-semibold">● HARDWARE & WIRELESS:</span> ESP32, ESP8266, Arduino Pro Micro, Raspberry Pi Pico, BLE, Wi-Fi 802.11, RF</div>
               </div>
             </div>
           )
@@ -184,16 +184,19 @@ export default function Terminal() {
           type: 'output',
           content: (
             <div className="text-xs sm:text-sm font-mono space-y-2 leading-relaxed">
-              <div className="text-[#00D9FF] font-semibold pb-1 border-b border-[#1F2937]">Featured Cybersecurity Hardware & Tooling Projects:</div>
+              <div className="text-[#00D9FF] font-semibold pb-1 border-b border-[#1F2937]">Featured Cybersecurity Hardware & Software Projects:</div>
               <div className="space-y-1.5 text-xs text-[#8B949E]">
-                <div><span className="text-[#00E676] font-bold">01.</span> <span className="text-[#E6EDF3] font-semibold">BLE / Wi-Fi / RF Cybersecurity Hardware Project</span> (ESP32 · Wireless Auditing)</div>
-                <div><span className="text-[#00E676] font-bold">02.</span> <span className="text-[#E6EDF3] font-semibold">Arduino Pro Micro USB HID Security Project</span> (ATmega32U4 · USB Endpoint Security)</div>
-                <div><span className="text-[#00E676] font-bold">03.</span> <span className="text-[#E6EDF3] font-semibold">Raspberry Pi Pico USB HID Security Project</span> (RP2040 · Endpoint Trust Analysis)</div>
-                <div><span className="text-[#00E676] font-bold">04.</span> <span className="text-[#E6EDF3] font-semibold">ESP8266 Wi-Fi Deauthentication Security Project</span> (802.11w PMF Protection Auditing)</div>
-                <div><span className="text-[#00E676] font-bold">05.</span> <span className="text-[#E6EDF3] font-semibold">Kali Linux Automation Toolkit</span> (Bash scripts for rapid Kali deployment)</div>
-                <div><span className="text-[#00E676] font-bold">06.</span> <span className="text-[#E6EDF3] font-semibold">Termux Toolkit</span> (Android mobile Linux setup) — <a href="https://github.com/sudosanjam/Termux-Setup" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">GitHub Repo</a></div>
-                <div><span className="text-[#00E676] font-bold">07.</span> <span className="text-[#E6EDF3] font-semibold">Kali OSINT</span> (Reconnaissance automation) — <a href="https://github.com/sudosanjam/Kali-osint" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">GitHub Repo</a></div>
-                <div><span className="text-[#00E676] font-bold">08.</span> <span className="text-[#E6EDF3] font-semibold">NetHunter Rootless</span> (Mobile penetration testing) — <a href="https://github.com/sudosanjam/nethunter-rootless" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">GitHub Repo</a></div>
+                <div><span className="text-[#00E676] font-bold">01.</span> <span className="text-[#E6EDF3] font-semibold">Wireless Analyzer</span> (Python · Offline Local Web Dashboard) — <a href="https://github.com/sudosanjam/wireless-analyzer" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">GitHub</a></div>
+                <div><span className="text-[#00E676] font-bold">02.</span> <span className="text-[#E6EDF3] font-semibold">Wi-Fi Deauth Detector & ML Sentinel</span> (Python · Isolation Forest ML) — <a href="https://github.com/sudosanjam/DeauthDetector" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">GitHub</a></div>
+                <div><span className="text-[#00E676] font-bold">03.</span> <span className="text-[#E6EDF3] font-semibold">TP-Link AC600 Driver Automation (tp-driver)</span> (Bash/DKMS · Kernel Sync) — <a href="https://github.com/sudosanjam/tp-driver" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">GitHub</a></div>
+                <div><span className="text-[#00E676] font-bold">04.</span> <span className="text-[#E6EDF3] font-semibold">Kali Linux Post-Installation Setup Script</span> (Bash · Modular CLI Suite) — <a href="https://github.com/sudosanjam/kali-setup" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">GitHub</a></div>
+                <div><span className="text-[#00E676] font-bold">05.</span> <span className="text-[#E6EDF3] font-semibold">Kaliosint: Modern Kali OSINT Arsenal</span> (Python/Bash · PEP 668 & API Wizard) — <a href="https://github.com/sudosanjam/Kali-osint" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">GitHub</a></div>
+                <div><span className="text-[#00E676] font-bold">06.</span> <span className="text-[#E6EDF3] font-semibold">NetHunter Rootless</span> (Bash · Android PRoot KeX Desktop) — <a href="https://github.com/sudosanjam/nethunter-rootless" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">GitHub</a></div>
+                <div><span className="text-[#00E676] font-bold">07.</span> <span className="text-[#E6EDF3] font-semibold">Termux Cybersecurity & Dev Setup</span> (Bash · Non-Root Workstation) — <a href="https://github.com/sudosanjam/Termux-Setup" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">GitHub</a></div>
+                <div><span className="text-[#00E676] font-bold">08.</span> <span className="text-[#E6EDF3] font-semibold">BLE / Wi-Fi / RF Hardware Project</span> (ESP32 · Wireless Auditing)</div>
+                <div><span className="text-[#00E676] font-bold">09.</span> <span className="text-[#E6EDF3] font-semibold">Arduino Pro Micro USB HID Security Project</span> (ATmega32U4 · Endpoint Trust)</div>
+                <div><span className="text-[#00E676] font-bold">10.</span> <span className="text-[#E6EDF3] font-semibold">Raspberry Pi Pico USB HID Security Project</span> (RP2040 · Endpoint Defense)</div>
+                <div><span className="text-[#00E676] font-bold">11.</span> <span className="text-[#E6EDF3] font-semibold">ESP8266 Wi-Fi Deauth Security Project</span> (802.11w PMF Protection)</div>
               </div>
             </div>
           )
@@ -210,7 +213,7 @@ export default function Terminal() {
                 <div><span className="text-[#00E676] font-semibold">● Status:</span> OPERATIONAL</div>
                 <div><span className="text-[#00E676] font-semibold">● Environments:</span> Kali Linux, Parrot OS, Ubuntu, Windows, Termux, Docker, VMs</div>
                 <div><span className="text-[#00E676] font-semibold">● Hardware Nodes:</span> ESP32, ESP8266, Arduino Pro Micro, Raspberry Pi Pico</div>
-                <div><span className="text-[#00E676] font-semibold">● Wireless Interfaces:</span> 2.4GHz Wi-Fi (802.11 b/g/n), BLE 4.2/5.0, Sub-GHz RF</div>
+                <div><span className="text-[#00E676] font-semibold">● Wireless Interfaces:</span> 2.4GHz / 5GHz Wi-Fi (802.11 b/g/n/ac), BLE 4.2/5.0, Sub-GHz RF</div>
                 <div><span className="text-[#00E676] font-semibold">● Scope:</span> Network Security, IoT Security, USB HID Security, Security Automation</div>
               </div>
             </div>
@@ -279,10 +282,14 @@ export default function Terminal() {
           content: (
             <div className="text-xs sm:text-sm font-mono space-y-1.5 leading-relaxed">
               <div className="text-[#00D9FF] font-semibold pb-1 border-b border-[#1F2937]">GitHub Profile & Repositories:</div>
-              <div className="text-xs text-[#8B949E]">Profile: <a href="https://github.com/sudosanjam" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">https://github.com/sudosanjam</a></div>
-              <div className="text-xs text-[#8B949E]">● <a href="https://github.com/sudosanjam/Termux-Setup" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">Termux-Setup</a> — Automated mobile Linux environment</div>
-              <div className="text-xs text-[#8B949E]">● <a href="https://github.com/sudosanjam/Kali-osint" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">Kali-osint</a> — Open-source intelligence automation</div>
-              <div className="text-xs text-[#8B949E]">● <a href="https://github.com/sudosanjam/nethunter-rootless" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">nethunter-rootless</a> — Rootless Kali NetHunter deployment</div>
+              <div className="text-xs text-[#8B949E] pb-1">Profile: <a href="https://github.com/sudosanjam" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">https://github.com/sudosanjam</a></div>
+              <div className="text-xs text-[#8B949E]">● <a href="https://github.com/sudosanjam/wireless-analyzer" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">wireless-analyzer</a> — Passive wireless signal observation platform with local dashboard</div>
+              <div className="text-xs text-[#8B949E]">● <a href="https://github.com/sudosanjam/DeauthDetector" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">DeauthDetector</a> — 802.11 deauth attack detector with Isolation Forest ML engine</div>
+              <div className="text-xs text-[#8B949E]">● <a href="https://github.com/sudosanjam/tp-driver" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">tp-driver</a> — Driver & kernel upgrade synchronization suite for TP-Link AC600</div>
+              <div className="text-xs text-[#8B949E]">● <a href="https://github.com/sudosanjam/kali-setup" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">kali-setup</a> — Modular Kali Linux post-installation setup script</div>
+              <div className="text-xs text-[#8B949E]">● <a href="https://github.com/sudosanjam/Kali-osint" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">Kali-osint</a> — PEP 668-compliant OSINT toolkit & API config wizard</div>
+              <div className="text-xs text-[#8B949E]">● <a href="https://github.com/sudosanjam/nethunter-rootless" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">nethunter-rootless</a> — Rootless Kali NetHunter deployment & KeX GUI on Android</div>
+              <div className="text-xs text-[#8B949E]">● <a href="https://github.com/sudosanjam/Termux-Setup" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">Termux-Setup</a> — Automated non-root mobile security & dev environment</div>
             </div>
           )
         });
@@ -398,7 +405,7 @@ export default function Terminal() {
         </div>
       </div>
 
-      {/* Terminal Screen Body (Extra Spacious min-h-[460px] max-h-[560px]) */}
+      {/* Terminal Screen Body */}
       <div 
         ref={terminalBodyRef}
         className="p-5 sm:p-6 text-sm space-y-4 min-h-[460px] max-h-[560px] overflow-y-auto cursor-text text-[#E6EDF3] bg-[#080A0F]/95"
@@ -445,7 +452,7 @@ export default function Terminal() {
       {/* Quick Action Badges */}
       <div className="bg-[#111820] px-4 py-2.5 border-t border-[#1F2937] flex items-center gap-2 overflow-x-auto text-[11px] text-[#8B949E]">
         <span className="text-[#00D9FF] flex-shrink-0 font-medium">Quick run:</span>
-        {['whoami', 'skills', 'experience', 'projects', 'lab', 'certifications', 'research', 'contact', 'help', 'clear'].map((cmd) => (
+        {['whoami', 'skills', 'projects', 'github', 'experience', 'lab', 'certifications', 'research', 'contact', 'help', 'clear'].map((cmd) => (
           <button
             key={cmd}
             type="button"

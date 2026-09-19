@@ -1,28 +1,63 @@
 import React from 'react';
-import { ExternalLink, GitBranch, FolderGit2, Terminal, Code2, ShieldAlert } from 'lucide-react';
+import { ExternalLink, FolderGit2, Star, GitFork, ShieldCheck } from 'lucide-react';
 import { GithubIcon } from './Icons';
 
 const FEATURED_REPOS = [
   {
-    name: "Termux-Setup",
-    url: "https://github.com/sudosanjam/Termux-Setup",
-    description: "Automated configuration script and setup utilities for turning Termux on Android into a fully functional CLI security and dev workstation.",
-    tech: ["Shell / Bash", "Linux", "Termux"],
-    tag: "Mobile Linux"
+    name: "wireless-analyzer",
+    url: "https://github.com/sudosanjam/wireless-analyzer",
+    description: "Kali Linux-first passive wireless signal observation & environmental analysis platform featuring a 100% offline-first local web dashboard.",
+    tech: ["Python 3.11+", "Kali Linux", "Wi-Fi 802.11"],
+    tag: "Wireless Platform",
+    badge: "New Release"
+  },
+  {
+    name: "DeauthDetector",
+    url: "https://github.com/sudosanjam/DeauthDetector",
+    description: "Real-time 802.11 Deauth & Disassociation attack detector for Kali Linux powered by an Isolation Forest Machine Learning anomaly engine.",
+    tech: ["Python", "Machine Learning", "802.11 Monitor Mode"],
+    tag: "ML Sentinel",
+    badge: "ML Defense"
+  },
+  {
+    name: "tp-driver",
+    url: "https://github.com/sudosanjam/tp-driver",
+    description: "Automated driver and rolling kernel upgrade synchronization suite for TP-Link Archer T2U AC600 wireless adapters on Kali Linux & Debian.",
+    tech: ["Bash", "DKMS", "Kernel Modules", "APT Hooks"],
+    tag: "Driver Suite",
+    badge: "1-Click Fix"
+  },
+  {
+    name: "kali-setup",
+    url: "https://github.com/sudosanjam/kali-setup",
+    description: "Modular, battle-tested setup script designed to automate Kali Linux post-installation, developer environments, pivoting tooling, and security toolchains.",
+    tech: ["Bash", "Kali Linux", "Docker", "Binary RE"],
+    tag: "Post-Install",
+    badge: "Modular CLI"
   },
   {
     name: "Kali-osint",
     url: "https://github.com/sudosanjam/Kali-osint",
-    description: "Open-source intelligence collection, passive reconnaissance helpers, and digital footprint aggregation tooling for Kali Linux.",
-    tech: ["Python", "Bash", "OSINT"],
-    tag: "Recon & OSINT"
+    description: "Automated, PEP 668-compliant Open Source Intelligence installer & manager for Kali Linux with an interactive API Key Configuration Wizard.",
+    tech: ["Python", "Bash", "OSINT", "PEP 668"],
+    tag: "Recon & OSINT",
+    badge: "2025–2026 Arsenal"
   },
   {
     name: "nethunter-rootless",
     url: "https://github.com/sudosanjam/nethunter-rootless",
     description: "Setup scripts and environment optimization utilities for deploying rootless Kali NetHunter inside PRoot containers on Android devices.",
-    tech: ["Bash", "Kali NetHunter", "Android"],
-    tag: "Mobile Pentesting"
+    tech: ["Bash", "Kali NetHunter", "Android", "KeX GUI"],
+    tag: "Mobile Pentesting",
+    badge: "PRoot Desktop"
+  },
+  {
+    name: "Termux-Setup",
+    url: "https://github.com/sudosanjam/Termux-Setup",
+    description: "Automated baseline installer configuring a complete, non-root workstation on Android for cybersecurity, scripting, and mobile development.",
+    tech: ["Shell / Bash", "Linux", "C/C++ Toolchains", "proot-distro"],
+    tag: "Mobile Linux",
+    badge: "Non-Root Dev"
   }
 ];
 
@@ -45,7 +80,7 @@ export default function GithubSection() {
             href="https://github.com/sudosanjam"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded bg-[#00D9FF] text-[#080A0F] font-mono font-bold text-xs hover:bg-[#00D9FF]/90 transition-all shadow-[0_0_15px_rgba(0,217,255,0.25)]"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded bg-[#00D9FF] text-[#080A0F] font-mono font-bold text-xs hover:bg-[#00D9FF]/90 transition-all shadow-[0_0_15px_rgba(0,217,255,0.25)] cursor-pointer"
           >
             <GithubIcon className="w-4 h-4" />
             <span>VIEW ALL ON GITHUB →</span>
@@ -64,12 +99,15 @@ export default function GithubSection() {
                 <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#00E676]/10 border border-[#00E676]/30 text-[#00E676]">
                   Public Profile
                 </span>
+                <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#00D9FF]/10 border border-[#00D9FF]/30 text-[#00D9FF]">
+                  {FEATURED_REPOS.length} Repositories
+                </span>
               </div>
               <div className="text-xs text-[#00D9FF] font-mono">
-                Cybersecurity enthusiast & IT student
+                Cybersecurity enthusiast & IT student | Security Engineering
               </div>
               <div className="text-xs text-[#8B949E] font-mono">
-                Linux & Bash · Python · Networking & DBMS · Security Engineering
+                Linux & Bash · Python · Networking & DBMS · Building, breaking & securing systems
               </div>
             </div>
           </div>
@@ -86,11 +124,11 @@ export default function GithubSection() {
         </div>
 
         {/* Verified Repositories Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {FEATURED_REPOS.map((repo, idx) => (
             <div 
               key={idx}
-              className="p-6 rounded-xl bg-[#0D1117] border border-[#1F2937] hover:border-[#00D9FF]/50 transition-all duration-300 flex flex-col justify-between group shadow-sm"
+              className="p-6 rounded-xl bg-[#0D1117] border border-[#1F2937] hover:border-[#00D9FF]/50 transition-all duration-300 flex flex-col justify-between group shadow-sm hover:shadow-[0_4px_20px_rgba(0,217,255,0.08)]"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between pb-2 border-b border-[#1F2937]">
@@ -98,8 +136,8 @@ export default function GithubSection() {
                     <FolderGit2 className="w-4 h-4 text-[#00D9FF]" />
                     <span className="group-hover:underline">{repo.name}</span>
                   </div>
-                  <span className="text-[10px] font-mono text-[#8B949E] px-2 py-0.5 rounded bg-[#111820]">
-                    {repo.tag}
+                  <span className="text-[10px] font-mono text-[#00E676] px-2 py-0.5 rounded bg-[#111820] border border-[#00E676]/30">
+                    {repo.badge}
                   </span>
                 </div>
 
@@ -119,12 +157,13 @@ export default function GithubSection() {
                 </div>
               </div>
 
-              <div className="mt-5 pt-3 border-t border-[#1F2937]/60">
+              <div className="mt-5 pt-3 border-t border-[#1F2937]/60 flex items-center justify-between">
+                <span className="text-[10px] font-mono text-[#8B949E]">{repo.tag}</span>
                 <a
                   href={repo.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between w-full text-xs font-mono text-[#00D9FF] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono text-[#00D9FF] hover:underline"
                 >
                   <span>Inspect repository</span>
                   <ExternalLink className="w-3.5 h-3.5" />

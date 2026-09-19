@@ -1,11 +1,11 @@
 export const projectFilters = [
   "ALL",
-  "OFFENSIVE SECURITY",
-  "NETWORK SECURITY",
   "WIRELESS SECURITY",
-  "HARDWARE SECURITY",
+  "NETWORK SECURITY",
   "LINUX",
   "AUTOMATION",
+  "OFFENSIVE SECURITY",
+  "HARDWARE SECURITY",
   "RESEARCH"
 ];
 
@@ -13,6 +13,153 @@ export const projects = [
   {
     id: "proj-01",
     num: "01",
+    title: "Wireless Analyzer",
+    categories: ["WIRELESS SECURITY", "NETWORK SECURITY", "RESEARCH", "AUTOMATION"],
+    description: "Kali Linux-first passive wireless signal observation & environmental analysis platform with a 100% local, offline-first web dashboard.",
+    technologies: ["Python 3.11+", "Kali Linux", "Wi-Fi 802.11", "Signal Analysis", "Web Dashboard", "Network Diagnostics"],
+    responsibleUse: "Passive RF spectrum observation, wireless environment auditing, and channel health diagnostics.",
+    githubUrl: "https://github.com/sudosanjam/wireless-analyzer",
+    hasGithub: true,
+    repoName: "sudosanjam/wireless-analyzer",
+    details: {
+      overview: "A specialized platform built for Kali Linux and Debian systems that passively inspects ambient 802.11 wireless environments without transmitting RF probes. Features an integrated offline local web dashboard (http://127.0.0.1:8000), channel congestion mapping, signal degradation telemetry, and simulated test modes.",
+      highlights: [
+        "100% offline-first architecture with zero external cloud telemetry or tracking",
+        "Passive 2.4 GHz and 5 GHz spectrum inspection with automated channel health grading",
+        "Built-in mock/simulation mode (--mock) for testing without physical wireless adapters",
+        "Real-time signal strength (RSSI), BSSID density, and security mode classification"
+      ]
+    }
+  },
+  {
+    id: "proj-02",
+    num: "02",
+    title: "Wi-Fi Deauth Detector & ML Sentinel",
+    categories: ["WIRELESS SECURITY", "NETWORK SECURITY", "RESEARCH", "AUTOMATION"],
+    description: "Real-time 802.11 deauthentication & disassociation attack detector for Kali Linux powered by an Isolation Forest Machine Learning anomaly engine.",
+    technologies: ["Python", "Machine Learning", "Isolation Forest", "Kali Linux", "802.11 Monitor Mode", "RF Telemetry"],
+    responsibleUse: "802.11 management frame anomaly detection, RF burst analysis, and defense playbook testing.",
+    githubUrl: "https://github.com/sudosanjam/DeauthDetector",
+    hasGithub: true,
+    repoName: "sudosanjam/DeauthDetector",
+    details: {
+      overview: "An advanced RF monitoring sentinel designed to detect 802.11 deauthentication floods originating from ESP8266 deauthers, aireplay-ng, mdk3/mdk4, and rogue AP kickers. Utilizes raw monitor mode capture paired with a 7-feature Isolation Forest ML ensemble to distinguish genuine client roaming from malicious frame bursts.",
+      highlights: [
+        "Isolation Forest ML ensemble analyzing burst rates, reason code variance, and RSSI delta",
+        "Interactive live terminal dashboard with real-time attack alerts and classification",
+        "Differentiates legitimate 802.11 client roaming and signal dropouts from active attacks",
+        "Automated incident logging, mitigation playbooks, and forensic export"
+      ]
+    }
+  },
+  {
+    id: "proj-03",
+    num: "03",
+    title: "TP-Link AC600 Driver Automation Suite (tp-driver)",
+    categories: ["LINUX", "AUTOMATION", "WIRELESS SECURITY"],
+    description: "Automated driver and kernel upgrade synchronization suite for TP-Link Archer T2U AC600 wireless adapters on Kali Linux and Debian.",
+    technologies: ["Bash", "DKMS", "Kali Linux", "Kernel Modules", "System Administration", "APT Hooks"],
+    responsibleUse: "Kernel module compilation, DKMS persistence across updates, and interface reliability.",
+    githubUrl: "https://github.com/sudosanjam/tp-driver",
+    hasGithub: true,
+    repoName: "sudosanjam/tp-driver",
+    details: {
+      overview: "A robust driver management and synchronization tool for the TP-Link Archer T2U AC600 High Gain (T2U Plus / Nano / v1-v3) adapter on Kali Linux. Solves wireless interface breakage during rolling kernel upgrades using DKMS registration, 1-click instant repair routines, and APT upgrade hooks.",
+      highlights: [
+        "1-Click instant repair (`sudo ./tp-driver.sh --fix`) to recompile/reload modules after kernel updates",
+        "Automated DKMS registration and kernel header dependency resolution",
+        "Custom APT hook integration (/etc/apt/apt.conf.d/99-tp-driver) for post-upgrade sync",
+        "Power management optimization to prevent adapter sleep and frame drops in monitor mode"
+      ]
+    }
+  },
+  {
+    id: "proj-04",
+    num: "04",
+    title: "Kali Linux Post-Installation Setup Script",
+    categories: ["LINUX", "AUTOMATION", "OFFENSIVE SECURITY"],
+    description: "Modular, battle-tested setup script designed to automate Kali Linux post-installation, developer environments, pivoting tooling, and security toolchains.",
+    technologies: ["Bash", "Kali Linux", "Docker", "Binary RE", "Automation", "Pivoting Tools"],
+    responsibleUse: "System setup acceleration, developer toolchain bootstrap, and environment hardening.",
+    githubUrl: "https://github.com/sudosanjam/kali-setup",
+    hasGithub: true,
+    repoName: "sudosanjam/kali-setup",
+    details: {
+      overview: "A comprehensive shell utility providing modular execution flags (--all, --minimal, --no-dev, --no-containers) to bootstrap a fresh Kali Linux instance with development toolchains, networking/pivoting tools, container runtimes, binary reverse engineering frameworks, wordlists, and modern offensive security tooling.",
+      highlights: [
+        "Modular CLI flags for selective installation across bare-metal, VM, and cloud VPS targets",
+        "Automated dependency resolution for C/C++ compiler toolchains, Go, Python, and Docker",
+        "Network pivoting, tunnel orchestration (chisel, ligolo-ng), and reconnaissance toolchains",
+        "Optimized shell configuration, dotfiles, and system performance presets"
+      ]
+    }
+  },
+  {
+    id: "proj-05",
+    num: "05",
+    title: "Kaliosint: Modern Kali OSINT Arsenal",
+    categories: ["OFFENSIVE SECURITY", "RESEARCH", "LINUX"],
+    description: "Automated, modular, and PEP 668-compliant Open Source Intelligence (OSINT) installer and manager tailored specifically for Kali Linux.",
+    technologies: ["Python", "Bash", "OSINT", "Kali Linux", "PEP 668", "Reconnaissance"],
+    responsibleUse: "Passive open-source intelligence gathering, digital footprint aggregation, and threat analysis.",
+    githubUrl: "https://github.com/sudosanjam/Kali-osint",
+    hasGithub: true,
+    repoName: "sudosanjam/Kali-osint",
+    details: {
+      overview: "A specialized repository providing reconnaissance scripts, metadata extraction helpers, and automated investigative routines for passive open-source intelligence gathering in Kali Linux. Fully PEP 668-compliant with virtual environment isolation and an interactive API Key configuration wizard.",
+      highlights: [
+        "PEP 668 compliant with isolated sandboxing and global command symlinks",
+        "Interactive API configuration wizard for managing third-party intelligence keys",
+        "Passive domain, identity, endpoint, and social media footprint aggregation",
+        "Seamless integration with modern Kali Linux 2024/2025/2026 environments"
+      ]
+    }
+  },
+  {
+    id: "proj-06",
+    num: "06",
+    title: "NetHunter Rootless",
+    categories: ["LINUX", "OFFENSIVE SECURITY", "AUTOMATION"],
+    description: "Rootless Kali NetHunter deployment and environment optimization scripts for mobile penetration testing on Android via Termux.",
+    technologies: ["Kali NetHunter", "Android", "Bash", "PRoot", "KeX GUI", "Mobile Pentesting"],
+    responsibleUse: "Mobile assessment, unprivileged PRoot orchestration, and portable security auditing.",
+    githubUrl: "https://github.com/sudosanjam/nethunter-rootless",
+    hasGithub: true,
+    repoName: "sudosanjam/nethunter-rootless",
+    details: {
+      overview: "Optimized setup and runtime scripts for running Kali NetHunter in a non-root PRoot container on Android, granting access to the full Kali tool repository and XFCE desktop (KeX) without requiring device bootloader unlocking or root access.",
+      highlights: [
+        "Automated PRoot architecture verification and rootfs extraction",
+        "NetHunter KeX GUI desktop setup with PulseAudio audio server support",
+        "Resource-constrained execution optimizations for Android mobile hardware",
+        "Phantom Process Killer mitigation guidance for modern Android releases"
+      ]
+    }
+  },
+  {
+    id: "proj-07",
+    num: "07",
+    title: "Termux Cybersecurity & Dev Setup",
+    categories: ["LINUX", "AUTOMATION", "NETWORK SECURITY"],
+    description: "Automated baseline installer for Termux on Android, deploying a complete non-root environment for cybersecurity, scripting, and mobile dev.",
+    technologies: ["Termux", "Android", "Linux", "Bash", "C/C++ Toolchains", "proot-distro"],
+    responsibleUse: "Mobile security auditing, portable CLI workstation setup, and unprivileged network inspection.",
+    githubUrl: "https://github.com/sudosanjam/Termux-Setup",
+    hasGithub: true,
+    repoName: "sudosanjam/Termux-Setup",
+    details: {
+      overview: "An automated bootstrap script configuring a complete, non-root workstation on Android using Termux from F-Droid. Installs core C/C++ compiler headers, Python, Go, Node.js, network reconnaissance tools, proot-distro containers, and mobile keyboard enhancements.",
+      highlights: [
+        "Native C/C++ compiler headers and build essentials eliminating pip build errors on ARM64",
+        "Reconnaissance, network inspection (nmap, tcpdump, tshark), and anonymity utilities (tor, proxychains)",
+        "Mobile soft-keyboard toolbar injection for quick access to ESC, TAB, CTRL, and navigation keys",
+        "Proot-distro container support to run Debian and Kali Linux inside Termux"
+      ]
+    }
+  },
+  {
+    id: "proj-08",
+    num: "08",
     title: "BLE / Wi-Fi / RF Cybersecurity Hardware Project",
     categories: ["WIRELESS SECURITY", "HARDWARE SECURITY", "RESEARCH"],
     description: "A cybersecurity hardware project exploring wireless attack surfaces across BLE, Wi-Fi and RF environments using embedded microcontrollers.",
@@ -31,8 +178,8 @@ export const projects = [
     }
   },
   {
-    id: "proj-02",
-    num: "02",
+    id: "proj-09",
+    num: "09",
     title: "Arduino Pro Micro USB HID Security Project",
     categories: ["HARDWARE SECURITY", "RESEARCH"],
     description: "A standalone cybersecurity hardware project using the Arduino Pro Micro (ATmega32U4) to study USB Human Interface Device behavior and keystroke injection detection.",
@@ -51,8 +198,8 @@ export const projects = [
     }
   },
   {
-    id: "proj-03",
-    num: "03",
+    id: "proj-10",
+    num: "10",
     title: "Raspberry Pi Pico USB HID Security Project",
     categories: ["HARDWARE SECURITY", "RESEARCH"],
     description: "A standalone cybersecurity hardware project using the Raspberry Pi Pico (RP2040) to investigate USB HID stack response and host endpoint trust mechanisms.",
@@ -71,12 +218,12 @@ export const projects = [
     }
   },
   {
-    id: "proj-04",
-    num: "04",
+    id: "proj-11",
+    num: "11",
     title: "ESP8266 Wi-Fi Deauthentication Security Project",
     categories: ["WIRELESS SECURITY", "NETWORK SECURITY", "HARDWARE SECURITY", "RESEARCH"],
     description: "An ESP8266 cybersecurity hardware project exploring IEEE 802.11 management frame vulnerabilities and analyzing 802.11w PMF defense mechanisms.",
-    technologies: ["ESP8266", "Wi-Fi", "802.11", "Wireless Security", "Embedded Security", "Spacehuhn"],
+    technologies: ["ESP8266", "Wi-Fi", "802.11", "Wireless Security", "Embedded Security"],
     responsibleUse: "802.11 management-frame auditing and PMF validation.",
     githubUrl: null,
     hasGithub: false,
@@ -87,85 +234,6 @@ export const projects = [
         "Analysis of IEEE 802.11 frame structures and packet injection limitations of low-cost microcontrollers",
         "Laboratory verification of 802.11w PMF protection against spoofed management frames",
         "RF spectrum monitoring and packet loss observation during controlled lab tests"
-      ]
-    }
-  },
-  {
-    id: "proj-05",
-    num: "05",
-    title: "Kali Linux Automation Toolkit",
-    categories: ["LINUX", "AUTOMATION"],
-    description: "A collection of Bash utilities and scripts designed to automate Kali Linux installation, configuration, and recurring security workflows.",
-    technologies: ["Bash", "Kali Linux", "Linux", "Automation"],
-    responsibleUse: "System setup acceleration and repetitive task automation.",
-    githubUrl: "https://github.com/sudosanjam",
-    hasGithub: true,
-    details: {
-      overview: "Modular shell scripts designed to initialize, harden, and customize fresh Kali Linux instances, auto-configuring repositories, core pentesting utilities, dotfiles, and diagnostic environments.",
-      highlights: [
-        "Automated dependency resolution and toolchain compilation",
-        "Network interface configuration and monitor-mode presets",
-        "Custom aliases and workflow shortcuts for security auditing"
-      ]
-    }
-  },
-  {
-    id: "proj-06",
-    num: "06",
-    title: "Termux Toolkit",
-    categories: ["LINUX", "AUTOMATION"],
-    description: "Automation and configuration utilities for deploying a practical mobile Linux security environment on Android using Termux.",
-    technologies: ["Termux", "Android", "Linux", "Bash", "Automation"],
-    responsibleUse: "Mobile security auditing and portable CLI workstation setup.",
-    githubUrl: "https://github.com/sudosanjam/Termux-Setup",
-    hasGithub: true,
-    repoName: "sudosanjam/Termux-Setup",
-    details: {
-      overview: "An automated bootstrap script for Termux on Android devices, creating a fully functional command-line workstation with essential CLI tools, compilers, and networking diagnostics.",
-      highlights: [
-        "One-step installation of CLI utilities, Python, C toolchains, and git",
-        "Customized Zsh/Bash environment with optimized keybindings for touch devices",
-        "Storage permission configuration and repository mirror management"
-      ]
-    }
-  },
-  {
-    id: "proj-07",
-    num: "07",
-    title: "Kali OSINT",
-    categories: ["OFFENSIVE SECURITY", "RESEARCH", "LINUX"],
-    description: "OSINT collection, reconnaissance, and digital footprint aggregation tooling designed for security investigations in Kali Linux.",
-    technologies: ["Python", "Bash", "OSINT", "Kali Linux", "Security Tooling"],
-    responsibleUse: "Passive open-source intelligence gathering and reconnaissance.",
-    githubUrl: "https://github.com/sudosanjam/Kali-osint",
-    hasGithub: true,
-    repoName: "sudosanjam/Kali-osint",
-    details: {
-      overview: "A specialized repository providing reconnaissance scripts, metadata extraction helpers, and automated investigative routines for passive open-source intelligence gathering.",
-      highlights: [
-        "Passive domain and endpoint reconnaissance automation",
-        "Metadata parsing and digital footprint aggregation",
-        "Seamless integration with Kali Linux analysis suites"
-      ]
-    }
-  },
-  {
-    id: "proj-08",
-    num: "08",
-    title: "NetHunter Rootless",
-    categories: ["LINUX", "OFFENSIVE SECURITY"],
-    description: "Rootless Kali NetHunter deployment and environment optimization scripts for mobile penetration testing on Android.",
-    technologies: ["Kali NetHunter", "Android", "Bash", "Linux", "Security Testing"],
-    responsibleUse: "Mobile assessment and PRoot environment orchestration.",
-    githubUrl: "https://github.com/sudosanjam/nethunter-rootless",
-    hasGithub: true,
-    repoName: "sudosanjam/nethunter-rootless",
-    details: {
-      overview: "Optimized setup and runtime scripts for running Kali NetHunter in a non-root PRoot container on Android, granting access to the full Kali tool repository without requiring device bootloader unlocking or root access.",
-      highlights: [
-        "Automated PRoot architecture verification and rootfs extraction",
-        "VNC server auto-configuration for mobile GUI access (Kex)",
-        "Resource-constrained execution optimizations for Android mobile hardware"
       ]
     }
   }

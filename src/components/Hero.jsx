@@ -29,9 +29,9 @@ export default function Hero({ onNavigate }) {
             {/* Minimalist Top Status Pill */}
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0D1117] border border-[#1F2937] text-xs font-mono">
               <span className="w-1.5 h-1.5 rounded-full bg-[#00E676] animate-pulse"></span>
-              <span className="text-[#E6EDF3] font-medium">B.TECH CSE</span>
+              <span className="text-[#E6EDF3] font-medium">B.TECH CSE (IoT · CYBERSEC · BCT)</span>
               <span className="text-[#8B949E]">•</span>
-              <span className="text-[#00D9FF]">SYSTEMS & SECURITY</span>
+              <span className="text-[#00D9FF]">SECURITY ENGINEERING</span>
             </div>
 
             {/* Main Headline */}
@@ -40,10 +40,10 @@ export default function Hero({ onNavigate }) {
                 SANJAM <span className="text-[#00D9FF] drop-shadow-[0_0_25px_rgba(0,217,255,0.3)]">BHARDWAJ</span>
               </h1>
               <div className="text-xl sm:text-2xl font-bold text-[#E6EDF3] pt-1">
-                Cybersecurity Enthusiast
+                Cybersecurity Enthusiast & IT Student
               </div>
               <div className="text-sm sm:text-base font-mono text-[#8B949E] font-medium">
-                Security Engineering · Networking · Linux · Ethical Hacking
+                Security Engineering · Linux & Bash · Networking & DBMS · Python
               </div>
             </div>
 
@@ -53,7 +53,7 @@ export default function Hero({ onNavigate }) {
                 "Building, breaking, analyzing and securing systems."
               </p>
               <p className="text-sm sm:text-base text-[#8B949E] leading-relaxed">
-                Exploring how systems work, how they fail, and how they can be secured — through practical technical experimentation and research.
+                Exploring cybersecurity, secure systems, Linux, networking, and software development while building practical security-focused projects.
               </p>
             </div>
 

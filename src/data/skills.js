@@ -3,14 +3,15 @@ export const securityFocusAreas = [
     id: "network-security",
     title: "NETWORK SECURITY",
     icon: "Network",
-    description: "Core networking protocols, deep packet analysis, and traffic inspection for defensive and diagnostic operations.",
+    description: "Core networking protocols, routing fundamentals, deep packet analysis, and traffic inspection for defensive and diagnostic operations.",
     topics: [
       "TCP/IP",
-      "DNS",
-      "DHCP",
-      "HTTP/HTTPS",
+      "DNS & DHCP",
+      "HTTP / HTTPS",
       "TLS",
+      "Routing Fundamentals",
       "Packet Analysis",
+      "Wireshark & tcpdump",
       "Network Troubleshooting"
     ]
   },
@@ -25,53 +26,58 @@ export const securityFocusAreas = [
       "Penetration Testing",
       "VAPT",
       "Enumeration",
-      "Security Testing"
+      "Security Testing",
+      "Vulnerability Analysis"
     ]
   },
   {
     id: "linux-systems",
     title: "LINUX & SYSTEMS",
     icon: "Terminal",
-    description: "Linux administration, environment hardening, process monitoring, and core systems troubleshooting.",
+    description: "Linux administration, environment hardening, process monitoring, system logs, and core systems troubleshooting.",
     topics: [
-      "Linux",
+      "Linux CLI",
       "Kali Linux",
-      "Bash",
+      "Bash Scripting",
       "System Administration",
+      "Processes & Services",
       "File Permissions",
-      "Processes",
-      "Services",
-      "Logs",
-      "System Utilities"
+      "System Logs",
+      "grep / awk / sed",
+      "Docker Fundamentals"
     ]
   },
   {
     id: "security-research",
-    title: "SECURITY RESEARCH",
+    title: "SECURITY RESEARCH & DETECTION",
     icon: "Search",
-    description: "Threat modeling, forensic analysis, attack surface evaluation, and investigating practical defensive paradigms.",
+    description: "Threat hunting, digital forensics, incident response, attack surface evaluation, and investigating defensive paradigms.",
     topics: [
-      "Threat Modeling",
-      "Security Analysis",
       "Threat Hunting",
       "Digital Forensics",
       "Incident Response",
+      "Log Analysis",
+      "Timeline Analysis",
       "Malware Analysis",
+      "YARA Rules",
+      "SIEM Integration",
       "Applied Cryptography"
     ]
   },
   {
     id: "security-automation",
-    title: "SECURITY AUTOMATION",
+    title: "AUTOMATION & BACKEND",
     icon: "Cpu",
-    description: "Developing custom scripts, tooling, and workflow automation to streamline repetitive security testing tasks.",
+    description: "Developing custom scripts, tooling, DBMS integration, and workflow automation to streamline security operations.",
     topics: [
       "Python",
-      "Bash",
+      "Bash / Shell",
       "Security Tooling",
       "Workflow Automation",
-      "Linux Automation",
-      "Environment Setup"
+      "DBMS & SQL",
+      "Backend Technologies",
+      "Algorithms & Data Structures",
+      "System Programming"
     ]
   },
   {
@@ -82,13 +88,12 @@ export const securityFocusAreas = [
     topics: [
       "IoT Security",
       "Embedded Security",
-      "ESP32",
-      "ESP8266",
-      "Arduino",
+      "ESP32 & ESP8266",
+      "Arduino Pro Micro",
       "Raspberry Pi Pico",
-      "BLE",
-      "Wi-Fi",
-      "RF"
+      "BLE Sniffing",
+      "Wi-Fi 802.11 Auditing",
+      "RF Spectrum Analysis"
     ]
   }
 ];
@@ -102,8 +107,10 @@ export const securityArsenal = [
       "Wireshark",
       "tcpdump",
       "TCP/IP",
-      "DNS",
-      "Networking Utilities"
+      "DNS & DHCP",
+      "HTTP / HTTPS",
+      "TLS",
+      "Network Diagnostics"
     ]
   },
   {
@@ -114,19 +121,21 @@ export const securityArsenal = [
       "Metasploit",
       "Gobuster",
       "SQLMap",
-      "Hydra"
+      "Hydra",
+      "Kali NetHunter"
     ]
   },
   {
-    category: "LINUX",
+    category: "LINUX & SYSTEMS",
     icon: "Terminal",
     tools: [
       "Kali Linux",
-      "Bash",
-      "grep",
-      "awk",
-      "sed",
-      "Linux System Utilities"
+      "Bash Scripting",
+      "grep / awk / sed",
+      "Process Management",
+      "System Logs",
+      "Docker",
+      "DKMS Kernel Modules"
     ]
   },
   {
@@ -134,34 +143,40 @@ export const securityArsenal = [
     icon: "Crosshair",
     tools: [
       "YARA",
-      "SIEM",
+      "SIEM Tools",
       "Log Analysis",
       "Threat Hunting",
-      "Digital Forensics"
+      "Digital Forensics",
+      "Incident Response",
+      "Timeline Analysis"
     ]
   },
   {
-    category: "PROGRAMMING & AUTOMATION",
+    category: "PROGRAMMING & BACKEND",
     icon: "Code2",
-    note: "Supporting capabilities for security tooling & scripting",
+    note: "Core languages for security tooling, automation, and backend systems",
     tools: [
       "Python",
       "Bash / Shell",
-      "C / C++",
-      "Git"
+      "C",
+      "C++",
+      "Java",
+      "JavaScript",
+      "DBMS / SQL",
+      "Data Structures & Algorithms"
     ]
   },
   {
-    category: "HARDWARE / EMBEDDED",
+    category: "DEVELOPER TOOLS & HARDWARE",
     icon: "Cpu",
     tools: [
-      "ESP32",
-      "ESP8266",
-      "Arduino",
-      "Raspberry Pi Pico",
-      "BLE",
-      "Wi-Fi",
-      "RF"
+      "Git & GitHub",
+      "VS Code",
+      "Docker",
+      "Postman",
+      "ESP32 / ESP8266",
+      "RP2040 Pico",
+      "Arduino USB HID"
     ]
   }
 ];
