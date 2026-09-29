@@ -67,10 +67,10 @@ export default function Terminal() {
                 <div className="text-[#E6EDF3]">Security domains & technical arsenal breakdown</div>
 
                 <div><span className="text-[#00E676] font-bold">projects</span></div>
-                <div className="text-[#E6EDF3]">11 cybersecurity hardware & software projects</div>
+                <div className="text-[#E6EDF3]">12 cybersecurity hardware & software projects</div>
 
                 <div><span className="text-[#00E676] font-bold">github</span></div>
-                <div className="text-[#E6EDF3]">7 public GitHub repositories list & direct links</div>
+                <div className="text-[#E6EDF3]">8 public GitHub repositories list & direct links</div>
 
                 <div><span className="text-[#00E676] font-bold">experience</span></div>
                 <div className="text-[#E6EDF3]">5 verified cybersecurity internships (2020–2026)</div>
@@ -187,16 +187,17 @@ export default function Terminal() {
               <div className="text-[#00D9FF] font-semibold pb-1 border-b border-[#1F2937]">Featured Cybersecurity Hardware & Software Projects:</div>
               <div className="space-y-1.5 text-xs text-[#8B949E]">
                 <div><span className="text-[#00E676] font-bold">01.</span> <span className="text-[#E6EDF3] font-semibold">Wireless Analyzer</span> (Python · Offline Local Web Dashboard) — <a href="https://github.com/sudosanjam/wireless-analyzer" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">GitHub</a></div>
-                <div><span className="text-[#00E676] font-bold">02.</span> <span className="text-[#E6EDF3] font-semibold">Wi-Fi Deauth Detector & ML Sentinel</span> (Python · Isolation Forest ML) — <a href="https://github.com/sudosanjam/DeauthDetector" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">GitHub</a></div>
-                <div><span className="text-[#00E676] font-bold">03.</span> <span className="text-[#E6EDF3] font-semibold">TP-Link AC600 Driver Automation (tp-driver)</span> (Bash/DKMS · Kernel Sync) — <a href="https://github.com/sudosanjam/tp-driver" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">GitHub</a></div>
-                <div><span className="text-[#00E676] font-bold">04.</span> <span className="text-[#E6EDF3] font-semibold">Kali Linux Post-Installation Setup Script</span> (Bash · Modular CLI Suite) — <a href="https://github.com/sudosanjam/kali-setup" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">GitHub</a></div>
-                <div><span className="text-[#00E676] font-bold">05.</span> <span className="text-[#E6EDF3] font-semibold">Kaliosint: Modern Kali OSINT Arsenal</span> (Python/Bash · PEP 668 & API Wizard) — <a href="https://github.com/sudosanjam/Kali-osint" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">GitHub</a></div>
-                <div><span className="text-[#00E676] font-bold">06.</span> <span className="text-[#E6EDF3] font-semibold">NetHunter Rootless</span> (Bash · Android PRoot KeX Desktop) — <a href="https://github.com/sudosanjam/nethunter-rootless" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">GitHub</a></div>
-                <div><span className="text-[#00E676] font-bold">07.</span> <span className="text-[#E6EDF3] font-semibold">Termux Cybersecurity & Dev Setup</span> (Bash · Non-Root Workstation) — <a href="https://github.com/sudosanjam/Termux-Setup" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">GitHub</a></div>
-                <div><span className="text-[#00E676] font-bold">08.</span> <span className="text-[#E6EDF3] font-semibold">BLE / Wi-Fi / RF Hardware Project</span> (ESP32 · Wireless Auditing)</div>
-                <div><span className="text-[#00E676] font-bold">09.</span> <span className="text-[#E6EDF3] font-semibold">Arduino Pro Micro USB HID Security Project</span> (ATmega32U4 · Endpoint Trust)</div>
-                <div><span className="text-[#00E676] font-bold">10.</span> <span className="text-[#E6EDF3] font-semibold">Raspberry Pi Pico USB HID Security Project</span> (RP2040 · Endpoint Defense)</div>
-                <div><span className="text-[#00E676] font-bold">11.</span> <span className="text-[#E6EDF3] font-semibold">ESP8266 Wi-Fi Deauth Security Project</span> (802.11w PMF Protection)</div>
+                <div><span className="text-[#00E676] font-bold">02.</span> <span className="text-[#E6EDF3] font-semibold">Alpha: Rootless Wireless Observation Platform</span> (Python · Termux:API) — <a href="https://github.com/sudosanjam/Alpha" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">GitHub</a></div>
+                <div><span className="text-[#00E676] font-bold">03.</span> <span className="text-[#E6EDF3] font-semibold">Wi-Fi Deauth Detector & ML Sentinel</span> (Python · Isolation Forest ML) — <a href="https://github.com/sudosanjam/DeauthDetector" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">GitHub</a></div>
+                <div><span className="text-[#00E676] font-bold">04.</span> <span className="text-[#E6EDF3] font-semibold">TP-Link AC600 Driver Automation (tp-driver)</span> (Bash/DKMS · Kernel Sync) — <a href="https://github.com/sudosanjam/tp-driver" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">GitHub</a></div>
+                <div><span className="text-[#00E676] font-bold">05.</span> <span className="text-[#E6EDF3] font-semibold">Kali Linux Post-Installation Setup Script</span> (Bash · Modular CLI Suite) — <a href="https://github.com/sudosanjam/kali-setup" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">GitHub</a></div>
+                <div><span className="text-[#00E676] font-bold">06.</span> <span className="text-[#E6EDF3] font-semibold">Kaliosint: Modern Kali OSINT Arsenal</span> (Python/Bash · PEP 668 & API Wizard) — <a href="https://github.com/sudosanjam/Kali-osint" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">GitHub</a></div>
+                <div><span className="text-[#00E676] font-bold">07.</span> <span className="text-[#E6EDF3] font-semibold">NetHunter Rootless</span> (Bash · Android PRoot KeX Desktop) — <a href="https://github.com/sudosanjam/nethunter-rootless" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">GitHub</a></div>
+                <div><span className="text-[#00E676] font-bold">08.</span> <span className="text-[#E6EDF3] font-semibold">Termux Cybersecurity & Dev Setup</span> (Bash · Non-Root Workstation) — <a href="https://github.com/sudosanjam/Termux-Setup" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">GitHub</a></div>
+                <div><span className="text-[#00E676] font-bold">09.</span> <span className="text-[#E6EDF3] font-semibold">BLE / Wi-Fi / RF Hardware Project</span> (ESP32 · Wireless Auditing)</div>
+                <div><span className="text-[#00E676] font-bold">10.</span> <span className="text-[#E6EDF3] font-semibold">Arduino Pro Micro USB HID Security Project</span> (ATmega32U4 · Endpoint Trust)</div>
+                <div><span className="text-[#00E676] font-bold">11.</span> <span className="text-[#E6EDF3] font-semibold">Raspberry Pi Pico USB HID Security Project</span> (RP2040 · Endpoint Defense)</div>
+                <div><span className="text-[#00E676] font-bold">12.</span> <span className="text-[#E6EDF3] font-semibold">ESP8266 Wi-Fi Deauth Security Project</span> (802.11w PMF Protection)</div>
               </div>
             </div>
           )
@@ -284,6 +285,7 @@ export default function Terminal() {
               <div className="text-[#00D9FF] font-semibold pb-1 border-b border-[#1F2937]">GitHub Profile & Repositories:</div>
               <div className="text-xs text-[#8B949E] pb-1">Profile: <a href="https://github.com/sudosanjam" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">https://github.com/sudosanjam</a></div>
               <div className="text-xs text-[#8B949E]">● <a href="https://github.com/sudosanjam/wireless-analyzer" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">wireless-analyzer</a> — Passive wireless signal observation platform with local dashboard</div>
+              <div className="text-xs text-[#8B949E]">● <a href="https://github.com/sudosanjam/Alpha" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">Alpha</a> — Rootless wireless observation & RF awareness platform for Android</div>
               <div className="text-xs text-[#8B949E]">● <a href="https://github.com/sudosanjam/DeauthDetector" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">DeauthDetector</a> — 802.11 deauth attack detector with Isolation Forest ML engine</div>
               <div className="text-xs text-[#8B949E]">● <a href="https://github.com/sudosanjam/tp-driver" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">tp-driver</a> — Driver & kernel upgrade synchronization suite for TP-Link AC600</div>
               <div className="text-xs text-[#8B949E]">● <a href="https://github.com/sudosanjam/kali-setup" target="_blank" rel="noopener noreferrer" className="text-[#00D9FF] underline">kali-setup</a> — Modular Kali Linux post-installation setup script</div>

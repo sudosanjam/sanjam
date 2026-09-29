@@ -1,15 +1,25 @@
 import React, { useState } from 'react';
-import { ExternalLink, Info, Cpu, Shield, Radio, Terminal, AlertTriangle, Layers, X, ChevronRight } from 'lucide-react';
+import { ExternalLink, Info, Cpu, Shield, Radio, Terminal, AlertTriangle, Layers, X, ChevronRight, Maximize2, Image as ImageIcon } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import { projects, projectFilters } from '../data/projects';
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState("ALL");
   const [selectedProject, setSelectedProject] = useState(null);
+  const [lightboxImage, setLightboxImage] = useState(null);
 
   const filteredProjects = activeFilter === "ALL"
     ? projects
     : projects.filter(p => p.categories.includes(activeFilter));
+
+  const getWindowHeader = (project) => {
+    if (project.id === "proj-01") return "127.0.0.1:8000 // WIRELESS-ANALYZER";
+    if (project.id === "proj-04") return "tp-driver.sh --status // ADAPTER DIAGNOSTICS";
+    if (project.id === "proj-05") return "./kali-setup.sh --help // CLI FLAGS";
+    if (project.id === "proj-08") return "termux-setup // NON-ROOT SUITE";
+    if (project.id === "proj-09") return "PHYSICAL PROTOTYPE // ESP32 DUAL-ANTENNA RF";
+    return "CONSOLE PREVIEW";
+  };
 
   return (
     <section id="projects" className="py-20 bg-[#080A0F] border-t border-[#1F2937]/60 relative">
@@ -54,6 +64,8 @@ export default function Projects() {
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
           {filteredProjects.map((project) => {
+            const hasImage = Boolean(project.imagePreview);
+
             return (
               <div 
                 key={project.id}
@@ -83,6 +95,58 @@ export default function Projects() {
                       {project.description}
                     </p>
                   </div>
+
+                  {/* Visual Screenshot / Hardware Preview Frame if available */}
+                  {hasImage && (
+                    <div className="pt-1">
+                      <div 
+                        onClick={() => setLightboxImage({
+                          src: project.imagePreview,
+                          title: project.title,
+                          caption: project.imageCaption,
+                          num: project.num,
+                          type: project.imageType
+                        })}
+                        className="rounded-lg border border-[#1F2937] bg-[#06080C] overflow-hidden group/img cursor-pointer hover:border-[#00D9FF]/60 transition-all relative"
+                      >
+                        {/* Terminal/Window Header Bar */}
+                        <div className="px-3 py-2 bg-[#111820] border-b border-[#1F2937] flex items-center justify-between text-[11px] font-mono text-[#8B949E]">
+                          <div className="flex items-center gap-1.5">
+                            <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]/80 inline-block"></span>
+                            <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]/80 inline-block"></span>
+                            <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]/80 inline-block"></span>
+                            <span className="ml-2 text-[10px] text-[#8B949E] font-medium tracking-tight truncate max-w-[200px] sm:max-w-[280px]">
+                              {getWindowHeader(project)}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-1 text-[10px] text-[#00D9FF] group-hover/img:text-[#00E676] transition-colors">
+                            <Maximize2 className="w-3 h-3" />
+                            <span className="hidden sm:inline">EXPAND</span>
+                          </div>
+                        </div>
+
+                        {/* Image View */}
+                        <div className="relative overflow-hidden bg-black/60 aspect-[16/9] flex items-center justify-center p-1">
+                          <img 
+                            src={project.imagePreview} 
+                            alt={project.title}
+                            className={`w-full h-full ${
+                              project.imageType === 'hardware' 
+                                ? 'object-cover object-center' 
+                                : 'object-contain object-center'
+                            } transition-transform duration-300 group-hover/img:scale-[1.02]`}
+                            loading="lazy"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#080A0F]/80 via-transparent to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity flex items-end p-2.5">
+                            <span className="text-[10px] font-mono text-[#00D9FF] bg-[#080A0F]/90 px-2 py-0.5 rounded border border-[#00D9FF]/30 flex items-center gap-1">
+                              <ImageIcon className="w-3 h-3" />
+                              <span>Click to inspect high-resolution preview</span>
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
 
                   {/* Responsible Use Notice */}
                   {project.responsibleUse && (
@@ -141,7 +205,7 @@ export default function Projects() {
         <div className="mt-12 p-6 rounded-xl bg-[#0D1117] border border-[#1F2937] flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="space-y-1 text-center sm:text-left">
             <h4 className="font-mono font-bold text-sm text-[#E6EDF3]">Explore Complete Public Repositories</h4>
-            <p className="text-xs text-[#8B949E]">Inspect shell scripts, OSINT tools, configurations and experimental repositories on GitHub.</p>
+            <p className="text-xs text-[#8B949E]">Inspect shell scripts, wireless telemetry tools, OSINT toolchains, and experimental repos on GitHub.</p>
           </div>
           <a
             href="https://github.com/sudosanjam"
@@ -158,8 +222,8 @@ export default function Projects() {
 
       {/* Project Detail Modal */}
       {selectedProject && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#080A0F]/80 backdrop-blur-md animate-in fade-in duration-150">
-          <div className="relative w-full max-w-2xl bg-[#0D1117] border border-[#00D9FF]/40 rounded-xl p-6 sm:p-8 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#080A0F]/85 backdrop-blur-md animate-in fade-in duration-150">
+          <div className="relative w-full max-w-3xl bg-[#0D1117] border border-[#00D9FF]/40 rounded-xl p-6 sm:p-8 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
             
             {/* Modal Header */}
             <div className="flex items-center justify-between pb-4 border-b border-[#1F2937]">
@@ -175,6 +239,47 @@ export default function Projects() {
                 <X className="w-5 h-5" />
               </button>
             </div>
+
+            {/* Embedded Screenshot / Photo if available */}
+            {selectedProject.imagePreview && (
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <h4 className="font-mono text-xs uppercase tracking-wider text-[#00D9FF]">Visual Telemetry & Output</h4>
+                  <span className="text-[10px] font-mono text-[#00E676] bg-[#00E676]/10 px-2 py-0.5 rounded border border-[#00E676]/30">
+                    {selectedProject.imageType === 'hardware' ? 'PHYSICAL TESTBENCH' : 'LIVE CONSOLE / UI'}
+                  </span>
+                </div>
+                <div 
+                  onClick={() => setLightboxImage({
+                    src: selectedProject.imagePreview,
+                    title: selectedProject.title,
+                    caption: selectedProject.imageCaption,
+                    num: selectedProject.num,
+                    type: selectedProject.imageType
+                  })}
+                  className="rounded-lg border border-[#1F2937] bg-[#06080C] overflow-hidden cursor-pointer hover:border-[#00D9FF]/60 transition-all group"
+                >
+                  <div className="relative bg-black/60 max-h-72 flex items-center justify-center p-2">
+                    <img 
+                      src={selectedProject.imagePreview} 
+                      alt={selectedProject.title}
+                      className="max-h-64 w-auto object-contain rounded"
+                    />
+                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                      <span className="px-3 py-1.5 rounded bg-[#080A0F]/90 border border-[#00D9FF]/40 text-xs font-mono text-[#00D9FF] flex items-center gap-1.5">
+                        <Maximize2 className="w-3.5 h-3.5" />
+                        <span>Click to view full screen</span>
+                      </span>
+                    </div>
+                  </div>
+                  {selectedProject.imageCaption && (
+                    <div className="p-2.5 bg-[#111820] border-t border-[#1F2937] text-[11px] font-mono text-[#8B949E] leading-snug">
+                      {selectedProject.imageCaption}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
 
             {/* Overview */}
             <div className="space-y-2">
@@ -239,6 +344,59 @@ export default function Projects() {
               )}
             </div>
 
+          </div>
+        </div>
+      )}
+
+      {/* High-Resolution Image Lightbox Modal */}
+      {lightboxImage && (
+        <div 
+          onClick={() => setLightboxImage(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/90 backdrop-blur-lg animate-in fade-in duration-200"
+        >
+          <div 
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-5xl w-full bg-[#0D1117] border border-[#00D9FF]/50 rounded-xl overflow-hidden shadow-[0_0_50px_rgba(0,217,255,0.15)] flex flex-col max-h-[95vh]"
+          >
+            {/* Lightbox Topbar */}
+            <div className="px-4 py-3 bg-[#111820] border-b border-[#1F2937] flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-mono text-[#00D9FF] font-bold">PROJECT {lightboxImage.num}</span>
+                <span className="text-xs font-mono text-[#8B949E]">/</span>
+                <span className="text-xs font-mono text-[#E6EDF3] font-semibold truncate max-w-[240px] sm:max-w-md">{lightboxImage.title}</span>
+              </div>
+              <button 
+                onClick={() => setLightboxImage(null)}
+                className="p-1 rounded-lg bg-[#080A0F] text-[#8B949E] hover:text-[#FF4D4D] hover:bg-[#FF4D4D]/10 transition-colors"
+                aria-label="Close lightbox"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Lightbox Main Image */}
+            <div className="p-2 sm:p-4 bg-[#06080C] flex items-center justify-center overflow-auto max-h-[75vh]">
+              <img 
+                src={lightboxImage.src} 
+                alt={lightboxImage.title}
+                className="max-h-[70vh] w-auto max-w-full object-contain rounded border border-[#1F2937]/60 shadow-2xl"
+              />
+            </div>
+
+            {/* Lightbox Caption */}
+            {lightboxImage.caption && (
+              <div className="p-3 sm:p-4 bg-[#111820] border-t border-[#1F2937] flex items-start justify-between gap-4">
+                <p className="text-xs font-mono text-[#8B949E] leading-relaxed">
+                  <span className="text-[#00E676] font-semibold">TELEMETRY CAPTION:</span> {lightboxImage.caption}
+                </p>
+                <button
+                  onClick={() => setLightboxImage(null)}
+                  className="px-3 py-1 rounded bg-[#080A0F] border border-[#1F2937] text-xs font-mono text-[#8B949E] hover:text-[#E6EDF3] flex-shrink-0"
+                >
+                  ESC / CLOSE
+                </button>
+              </div>
+            )}
           </div>
         </div>
       )}

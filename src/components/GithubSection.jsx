@@ -12,6 +12,14 @@ const FEATURED_REPOS = [
     badge: "New Release"
   },
   {
+    name: "Alpha",
+    url: "https://github.com/sudosanjam/Alpha",
+    description: "Termux-native rootless wireless observation & environmental awareness platform for Android utilizing Termux:API and temporal contact tracking.",
+    tech: ["Python 3.10+", "Android", "Termux:API", "802.11"],
+    tag: "Rootless Wireless",
+    badge: "Android Platform"
+  },
+  {
     name: "DeauthDetector",
     url: "https://github.com/sudosanjam/DeauthDetector",
     description: "Real-time 802.11 Deauth & Disassociation attack detector for Kali Linux powered by an Isolation Forest Machine Learning anomaly engine.",
@@ -124,11 +132,11 @@ export default function GithubSection() {
         </div>
 
         {/* Verified Repositories Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {FEATURED_REPOS.map((repo, idx) => (
             <div 
               key={idx}
-              className="p-6 rounded-xl bg-[#0D1117] border border-[#1F2937] hover:border-[#00D9FF]/50 transition-all duration-300 flex flex-col justify-between group shadow-sm hover:shadow-[0_4px_20px_rgba(0,217,255,0.08)]"
+              className="p-5 sm:p-6 rounded-xl bg-[#0D1117] border border-[#1F2937] hover:border-[#00D9FF]/50 transition-all duration-300 flex flex-col justify-between group shadow-sm hover:shadow-[0_4px_20px_rgba(0,217,255,0.08)]"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between pb-2 border-b border-[#1F2937]">

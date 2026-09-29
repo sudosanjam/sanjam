@@ -21,6 +21,9 @@ export const projects = [
     githubUrl: "https://github.com/sudosanjam/wireless-analyzer",
     hasGithub: true,
     repoName: "sudosanjam/wireless-analyzer",
+    imagePreview: "/images/wireless-analyzer-preview.png",
+    imageCaption: "Wireless Analyzer local web dashboard (http://127.0.0.1:8000) showing Tactical Signal Scope radar sweep, active contacts table, and RSSI telemetry.",
+    imageType: "dashboard",
     details: {
       overview: "A specialized platform built for Kali Linux and Debian systems that passively inspects ambient 802.11 wireless environments without transmitting RF probes. Features an integrated offline local web dashboard (http://127.0.0.1:8000), channel congestion mapping, signal degradation telemetry, and simulated test modes.",
       highlights: [
@@ -34,6 +37,29 @@ export const projects = [
   {
     id: "proj-02",
     num: "02",
+    title: "Alpha: Rootless Wireless Observation Platform",
+    categories: ["WIRELESS SECURITY", "NETWORK SECURITY", "LINUX", "AUTOMATION", "RESEARCH"],
+    description: "Termux-native, rootless wireless observation and RF environmental awareness platform for Android using legitimate Termux:API endpoints and temporal contact tracking.",
+    technologies: ["Python 3.10+", "Android / Termux", "Termux:API", "802.11 Wi-Fi", "IEEE OUI DB", "Signal Radar", "Rich TUI"],
+    responsibleUse: "Passive RF spectrum observation, non-root wireless auditing, and environmental baseline profiling.",
+    githubUrl: "https://github.com/sudosanjam/Alpha",
+    hasGithub: true,
+    repoName: "sudosanjam/Alpha",
+    details: {
+      overview: "An open-source, rootless wireless observation and RF environmental awareness platform built natively for Android/Termux environments. Operating with capability honesty without requiring root, custom kernels, or modified firmware, Alpha processes ambient RF data through a strict 9-stage pipeline: Observe → Normalize → Correlate → Classify → Track → Analyze → Visualize → Alert → Export. Integrates scan throttling delta tracking, an offline 35,000+ IEEE OUI vendor database, heuristic device classification, and a relative signal radar.",
+      highlights: [
+        "Non-root Termux:API integration capturing 802.11 SSIDs, BSSIDs, RSSI, frequencies, and channel security capabilities",
+        "Scan throttling & timestamp delta analysis to identify live vs. cached Android Wi-Fi scan results",
+        "Embedded offline IEEE OUI database with 35,000+ vendor prefixes & randomized MAC detection",
+        "Temporal contact state tracking (NEW, ACTIVE, RECENT, STALE) with rolling RSSI statistics and trend analysis",
+        "Rule-based heuristic device classification (ROUTER, MOBILE, AP, IOT, WEARABLE) with confidence scores and evidence logs",
+        "Interactive full-screen Rich TUI monitor, relative signal radar, non-blocking alert triggers, and LLM-ready debrief exports"
+      ]
+    }
+  },
+  {
+    id: "proj-03",
+    num: "03",
     title: "Wi-Fi Deauth Detector & ML Sentinel",
     categories: ["WIRELESS SECURITY", "NETWORK SECURITY", "RESEARCH", "AUTOMATION"],
     description: "Real-time 802.11 deauthentication & disassociation attack detector for Kali Linux powered by an Isolation Forest Machine Learning anomaly engine.",
@@ -53,8 +79,8 @@ export const projects = [
     }
   },
   {
-    id: "proj-03",
-    num: "03",
+    id: "proj-04",
+    num: "04",
     title: "TP-Link AC600 Driver Automation Suite (tp-driver)",
     categories: ["LINUX", "AUTOMATION", "WIRELESS SECURITY"],
     description: "Automated driver and kernel upgrade synchronization suite for TP-Link Archer T2U AC600 wireless adapters on Kali Linux and Debian.",
@@ -63,6 +89,9 @@ export const projects = [
     githubUrl: "https://github.com/sudosanjam/tp-driver",
     hasGithub: true,
     repoName: "sudosanjam/tp-driver",
+    imagePreview: "/images/tp-driver-preview.png",
+    imageCaption: "System & Adapter Status diagnostic output confirming RTL8821AU hardware detection, active rtw88 kernel modules, clean DKMS state, and wlan1 monitor mode.",
+    imageType: "terminal",
     details: {
       overview: "A robust driver management and synchronization tool for the TP-Link Archer T2U AC600 High Gain (T2U Plus / Nano / v1-v3) adapter on Kali Linux. Solves wireless interface breakage during rolling kernel upgrades using DKMS registration, 1-click instant repair routines, and APT upgrade hooks.",
       highlights: [
@@ -74,8 +103,8 @@ export const projects = [
     }
   },
   {
-    id: "proj-04",
-    num: "04",
+    id: "proj-05",
+    num: "05",
     title: "Kali Linux Post-Installation Setup Script",
     categories: ["LINUX", "AUTOMATION", "OFFENSIVE SECURITY"],
     description: "Modular, battle-tested setup script designed to automate Kali Linux post-installation, developer environments, pivoting tooling, and security toolchains.",
@@ -84,6 +113,9 @@ export const projects = [
     githubUrl: "https://github.com/sudosanjam/kali-setup",
     hasGithub: true,
     repoName: "sudosanjam/kali-setup",
+    imagePreview: "/images/kali-setup-preview.png",
+    imageCaption: "Kali setup CLI help screen displaying modular bootstrap flags (--all, --minimal, --no-dev, --no-containers, --no-reversing, --no-offensive, --no-mobile).",
+    imageType: "terminal",
     details: {
       overview: "A comprehensive shell utility providing modular execution flags (--all, --minimal, --no-dev, --no-containers) to bootstrap a fresh Kali Linux instance with development toolchains, networking/pivoting tools, container runtimes, binary reverse engineering frameworks, wordlists, and modern offensive security tooling.",
       highlights: [
@@ -95,8 +127,8 @@ export const projects = [
     }
   },
   {
-    id: "proj-05",
-    num: "05",
+    id: "proj-06",
+    num: "06",
     title: "Kaliosint: Modern Kali OSINT Arsenal",
     categories: ["OFFENSIVE SECURITY", "RESEARCH", "LINUX"],
     description: "Automated, modular, and PEP 668-compliant Open Source Intelligence (OSINT) installer and manager tailored specifically for Kali Linux.",
@@ -116,8 +148,8 @@ export const projects = [
     }
   },
   {
-    id: "proj-06",
-    num: "06",
+    id: "proj-07",
+    num: "07",
     title: "NetHunter Rootless",
     categories: ["LINUX", "OFFENSIVE SECURITY", "AUTOMATION"],
     description: "Rootless Kali NetHunter deployment and environment optimization scripts for mobile penetration testing on Android via Termux.",
@@ -137,8 +169,8 @@ export const projects = [
     }
   },
   {
-    id: "proj-07",
-    num: "07",
+    id: "proj-08",
+    num: "08",
     title: "Termux Cybersecurity & Dev Setup",
     categories: ["LINUX", "AUTOMATION", "NETWORK SECURITY"],
     description: "Automated baseline installer for Termux on Android, deploying a complete non-root environment for cybersecurity, scripting, and mobile dev.",
@@ -147,6 +179,9 @@ export const projects = [
     githubUrl: "https://github.com/sudosanjam/Termux-Setup",
     hasGithub: true,
     repoName: "sudosanjam/Termux-Setup",
+    imagePreview: "/images/termux-setup-preview.jpg",
+    imageCaption: "Termux Setup ASCII banner & automated environment prerequisite validation running in non-root safe mode on Android.",
+    imageType: "terminal",
     details: {
       overview: "An automated bootstrap script configuring a complete, non-root workstation on Android using Termux from F-Droid. Installs core C/C++ compiler headers, Python, Go, Node.js, network reconnaissance tools, proot-distro containers, and mobile keyboard enhancements.",
       highlights: [
@@ -158,8 +193,8 @@ export const projects = [
     }
   },
   {
-    id: "proj-08",
-    num: "08",
+    id: "proj-09",
+    num: "09",
     title: "BLE / Wi-Fi / RF Cybersecurity Hardware Project",
     categories: ["WIRELESS SECURITY", "HARDWARE SECURITY", "RESEARCH"],
     description: "A cybersecurity hardware project exploring wireless attack surfaces across BLE, Wi-Fi and RF environments using embedded microcontrollers.",
@@ -168,6 +203,9 @@ export const projects = [
     githubUrl: null,
     hasGithub: false,
     hardwareType: "ESP32",
+    imagePreview: "/images/rf-hardware-bench.jpg",
+    imageCaption: "Physical hardware prototype bench featuring dual-antenna ESP32 RF node with SMA connectors for wireless protocol analysis and spectrum auditing.",
+    imageType: "hardware",
     details: {
       overview: "Custom embedded firmware & circuit configuration utilizing the ESP32 microcontroller to analyze wireless spectrums, capture BLE advertisements, assess Wi-Fi beacon behavior, and understand RF protocol interactions.",
       highlights: [
@@ -178,8 +216,8 @@ export const projects = [
     }
   },
   {
-    id: "proj-09",
-    num: "09",
+    id: "proj-10",
+    num: "10",
     title: "Arduino Pro Micro USB HID Security Project",
     categories: ["HARDWARE SECURITY", "RESEARCH"],
     description: "A standalone cybersecurity hardware project using the Arduino Pro Micro (ATmega32U4) to study USB Human Interface Device behavior and keystroke injection detection.",
@@ -198,8 +236,8 @@ export const projects = [
     }
   },
   {
-    id: "proj-10",
-    num: "10",
+    id: "proj-11",
+    num: "11",
     title: "Raspberry Pi Pico USB HID Security Project",
     categories: ["HARDWARE SECURITY", "RESEARCH"],
     description: "A standalone cybersecurity hardware project using the Raspberry Pi Pico (RP2040) to investigate USB HID stack response and host endpoint trust mechanisms.",
@@ -218,8 +256,8 @@ export const projects = [
     }
   },
   {
-    id: "proj-11",
-    num: "11",
+    id: "proj-12",
+    num: "12",
     title: "ESP8266 Wi-Fi Deauthentication Security Project",
     categories: ["WIRELESS SECURITY", "NETWORK SECURITY", "HARDWARE SECURITY", "RESEARCH"],
     description: "An ESP8266 cybersecurity hardware project exploring IEEE 802.11 management frame vulnerabilities and analyzing 802.11w PMF defense mechanisms.",
