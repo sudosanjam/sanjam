@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ExternalLink, Info, Cpu, Shield, Radio, Terminal, AlertTriangle, Layers, X, ChevronRight, Maximize2, Image as ImageIcon } from 'lucide-react';
+import { ExternalLink, Info, Cpu, Shield, Radio, Terminal, AlertTriangle, Layers, X, ChevronRight, Maximize2, Image as ImageIcon, Sparkles } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import { projects, projectFilters } from '../data/projects';
 
@@ -12,14 +12,153 @@ export default function Projects() {
     ? projects
     : projects.filter(p => p.categories.includes(activeFilter));
 
+  const projectsWithImages = filteredProjects.filter(p => Boolean(p.imagePreview));
+  const projectsWithoutImages = filteredProjects.filter(p => !Boolean(p.imagePreview));
+
   const getWindowHeader = (project) => {
     if (project.id === "proj-01") return "127.0.0.1:8000 // WIRELESS-ANALYZER";
-    if (project.id === "proj-04") return "tp-driver.sh --status // ADAPTER DIAGNOSTICS";
-    if (project.id === "proj-05") return "./kali-setup.sh --help // CLI FLAGS";
-    if (project.id === "proj-08") return "termux-setup // NON-ROOT SUITE";
-    if (project.id === "proj-09") return "PHYSICAL PROTOTYPE // ESP32 DUAL-ANTENNA RF";
+    if (project.id === "proj-02") return "alpha // TERMUX WIRELESS OBSERVATION (ROOTLESS)";
+    if (project.id === "proj-03") return "tp-driver.sh --status // ADAPTER DIAGNOSTICS";
+    if (project.id === "proj-04") return "./kali-setup.sh --help // CLI FLAGS";
+    if (project.id === "proj-05") return "termux-setup // NON-ROOT SUITE";
+    if (project.id === "proj-06") return "PHYSICAL PROTOTYPE // ESP32 DUAL-ANTENNA RF";
     return "CONSOLE PREVIEW";
   };
+
+  const renderProjectCard = (project, hasImage) => (
+    <div 
+      key={project.id}
+      className={`p-6 sm:p-7 rounded-xl bg-[#0D1117] border border-[#1F2937] hover:border-[#00D9FF]/50 transition-all duration-300 flex flex-col justify-between group shadow-sm hover:shadow-[0_4px_25px_rgba(0,217,255,0.1)] ${
+        !hasImage ? 'hover:bg-[#0f141c]' : ''
+      }`}
+    >
+      <div className="space-y-4">
+        {/* Card Header: Category & Number */}
+        <div className="flex items-center justify-between pb-3 border-b border-[#1F2937]">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {project.categories.map((cat, i) => (
+              <span key={i} className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#111820] border border-[#1F2937] text-[#00D9FF]">
+                {cat}
+              </span>
+            ))}
+          </div>
+          <span className="font-mono text-xs font-bold text-[#8B949E] group-hover:text-[#00D9FF] transition-colors">
+            PROJECT {project.num}
+          </span>
+        </div>
+
+        {/* Title & Description */}
+        <div>
+          <h3 className="font-mono font-bold text-lg text-[#E6EDF3] group-hover:text-[#00D9FF] transition-colors">
+            {project.title}
+          </h3>
+          <p className="text-sm text-[#8B949E] mt-2 leading-relaxed">
+            {project.description}
+          </p>
+        </div>
+
+        {/* Visual Screenshot / Hardware Preview Frame if available */}
+        {hasImage && (
+          <div className="pt-1">
+            <div 
+              onClick={() => setLightboxImage({
+                src: project.imagePreview,
+                title: project.title,
+                caption: project.imageCaption,
+                num: project.num,
+                type: project.imageType
+              })}
+              className="rounded-lg border border-[#1F2937] bg-[#06080C] overflow-hidden group/img cursor-pointer hover:border-[#00D9FF]/60 transition-all relative"
+            >
+              {/* Terminal/Window Header Bar */}
+              <div className="px-3 py-2 bg-[#111820] border-b border-[#1F2937] flex items-center justify-between text-[11px] font-mono text-[#8B949E]">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]/80 inline-block"></span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]/80 inline-block"></span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]/80 inline-block"></span>
+                  <span className="ml-2 text-[10px] text-[#8B949E] font-medium tracking-tight truncate max-w-[180px] sm:max-w-[280px]">
+                    {getWindowHeader(project)}
+                  </span>
+                </div>
+                <div className="flex items-center gap-1 text-[10px] text-[#00D9FF] group-hover/img:text-[#00E676] transition-colors">
+                  <Maximize2 className="w-3 h-3" />
+                  <span className="hidden sm:inline">EXPAND</span>
+                </div>
+              </div>
+
+              {/* Image View */}
+              <div className="relative overflow-hidden bg-black/60 aspect-[16/9] flex items-center justify-center p-1">
+                <img 
+                  src={project.imagePreview} 
+                  alt={project.title}
+                  className={`w-full h-full ${
+                    project.imageType === 'hardware' 
+                      ? 'object-cover object-center' 
+                      : 'object-contain object-center'
+                  } transition-transform duration-300 group-hover/img:scale-[1.02]`}
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#080A0F]/80 via-transparent to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity flex items-end p-2.5">
+                  <span className="text-[10px] font-mono text-[#00D9FF] bg-[#080A0F]/90 px-2 py-0.5 rounded border border-[#00D9FF]/30 flex items-center gap-1">
+                    <ImageIcon className="w-3 h-3" />
+                    <span>Click to inspect high-resolution preview</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Responsible Use Notice */}
+        {project.responsibleUse && (
+          <div className="p-2.5 rounded bg-[#111820] border border-[#1F2937] flex items-start gap-2 text-[11px] font-mono text-[#8B949E]">
+            <Shield className="w-3.5 h-3.5 text-[#00E676] flex-shrink-0 mt-0.5" />
+            <span>{project.responsibleUse}</span>
+          </div>
+        )}
+
+        {/* Technology Badges */}
+        <div className="flex flex-wrap gap-1.5 pt-1">
+          {project.technologies.map((tech, tIdx) => (
+            <span 
+              key={tIdx} 
+              className="px-2.5 py-1 rounded text-xs font-mono bg-[#111820] border border-[#1F2937] text-[#E6EDF3]"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* Card Footer Actions */}
+      <div className="mt-6 pt-4 border-t border-[#1F2937]/60 flex items-center justify-between gap-3">
+        <button
+          onClick={() => setSelectedProject(project)}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#111820] border border-[#1F2937] text-xs font-mono text-[#E6EDF3] hover:text-[#00D9FF] hover:border-[#00D9FF]/40 transition-all cursor-pointer"
+        >
+          <Info className="w-3.5 h-3.5 text-[#00D9FF]" />
+          <span>DETAILS</span>
+        </button>
+
+        {project.hasGithub && project.githubUrl ? (
+          <a
+            href={project.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-[#00D9FF]/10 border border-[#00D9FF]/40 text-xs font-mono text-[#00D9FF] hover:bg-[#00D9FF] hover:text-[#080A0F] font-semibold transition-all"
+          >
+            <GithubIcon className="w-3.5 h-3.5" />
+            <span>VIEW ON GITHUB →</span>
+          </a>
+        ) : (
+          <span className="text-[11px] font-mono text-[#8B949E]">
+            Hardware Lab Prototype
+          </span>
+        )}
+      </div>
+
+    </div>
+  );
 
   return (
     <section id="projects" className="py-20 bg-[#080A0F] border-t border-[#1F2937]/60 relative">
@@ -61,145 +200,38 @@ export default function Projects() {
           })}
         </div>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
-          {filteredProjects.map((project) => {
-            const hasImage = Boolean(project.imagePreview);
-
-            return (
-              <div 
-                key={project.id}
-                className="p-6 sm:p-7 rounded-xl bg-[#0D1117] border border-[#1F2937] hover:border-[#00D9FF]/50 transition-all duration-300 flex flex-col justify-between group shadow-sm hover:shadow-[0_4px_25px_rgba(0,217,255,0.1)]"
-              >
-                <div className="space-y-4">
-                  {/* Card Header: Category & Number */}
-                  <div className="flex items-center justify-between pb-3 border-b border-[#1F2937]">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {project.categories.map((cat, i) => (
-                        <span key={i} className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#111820] border border-[#1F2937] text-[#00D9FF]">
-                          {cat}
-                        </span>
-                      ))}
-                    </div>
-                    <span className="font-mono text-xs font-bold text-[#8B949E] group-hover:text-[#00D9FF] transition-colors">
-                      PROJECT {project.num}
-                    </span>
-                  </div>
-
-                  {/* Title & Description */}
-                  <div>
-                    <h3 className="font-mono font-bold text-lg text-[#E6EDF3] group-hover:text-[#00D9FF] transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="text-sm text-[#8B949E] mt-2 leading-relaxed">
-                      {project.description}
-                    </p>
-                  </div>
-
-                  {/* Visual Screenshot / Hardware Preview Frame if available */}
-                  {hasImage && (
-                    <div className="pt-1">
-                      <div 
-                        onClick={() => setLightboxImage({
-                          src: project.imagePreview,
-                          title: project.title,
-                          caption: project.imageCaption,
-                          num: project.num,
-                          type: project.imageType
-                        })}
-                        className="rounded-lg border border-[#1F2937] bg-[#06080C] overflow-hidden group/img cursor-pointer hover:border-[#00D9FF]/60 transition-all relative"
-                      >
-                        {/* Terminal/Window Header Bar */}
-                        <div className="px-3 py-2 bg-[#111820] border-b border-[#1F2937] flex items-center justify-between text-[11px] font-mono text-[#8B949E]">
-                          <div className="flex items-center gap-1.5">
-                            <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]/80 inline-block"></span>
-                            <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]/80 inline-block"></span>
-                            <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]/80 inline-block"></span>
-                            <span className="ml-2 text-[10px] text-[#8B949E] font-medium tracking-tight truncate max-w-[200px] sm:max-w-[280px]">
-                              {getWindowHeader(project)}
-                            </span>
-                          </div>
-                          <div className="flex items-center gap-1 text-[10px] text-[#00D9FF] group-hover/img:text-[#00E676] transition-colors">
-                            <Maximize2 className="w-3 h-3" />
-                            <span className="hidden sm:inline">EXPAND</span>
-                          </div>
-                        </div>
-
-                        {/* Image View */}
-                        <div className="relative overflow-hidden bg-black/60 aspect-[16/9] flex items-center justify-center p-1">
-                          <img 
-                            src={project.imagePreview} 
-                            alt={project.title}
-                            className={`w-full h-full ${
-                              project.imageType === 'hardware' 
-                                ? 'object-cover object-center' 
-                                : 'object-contain object-center'
-                            } transition-transform duration-300 group-hover/img:scale-[1.02]`}
-                            loading="lazy"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#080A0F]/80 via-transparent to-transparent opacity-0 group-hover/img:opacity-100 transition-opacity flex items-end p-2.5">
-                            <span className="text-[10px] font-mono text-[#00D9FF] bg-[#080A0F]/90 px-2 py-0.5 rounded border border-[#00D9FF]/30 flex items-center gap-1">
-                              <ImageIcon className="w-3 h-3" />
-                              <span>Click to inspect high-resolution preview</span>
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Responsible Use Notice */}
-                  {project.responsibleUse && (
-                    <div className="p-2.5 rounded bg-[#111820] border border-[#1F2937] flex items-start gap-2 text-[11px] font-mono text-[#8B949E]">
-                      <Shield className="w-3.5 h-3.5 text-[#00E676] flex-shrink-0 mt-0.5" />
-                      <span>{project.responsibleUse}</span>
-                    </div>
-                  )}
-
-                  {/* Technology Badges */}
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {project.technologies.map((tech, tIdx) => (
-                      <span 
-                        key={tIdx} 
-                        className="px-2.5 py-1 rounded text-xs font-mono bg-[#111820] border border-[#1F2937] text-[#E6EDF3]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Card Footer Actions */}
-                <div className="mt-6 pt-4 border-t border-[#1F2937]/60 flex items-center justify-between gap-3">
-                  <button
-                    onClick={() => setSelectedProject(project)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#111820] border border-[#1F2937] text-xs font-mono text-[#E6EDF3] hover:text-[#00D9FF] hover:border-[#00D9FF]/40 transition-all cursor-pointer"
-                  >
-                    <Info className="w-3.5 h-3.5 text-[#00D9FF]" />
-                    <span>DETAILS</span>
-                  </button>
-
-                  {project.hasGithub && project.githubUrl ? (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-[#00D9FF]/10 border border-[#00D9FF]/40 text-xs font-mono text-[#00D9FF] hover:bg-[#00D9FF] hover:text-[#080A0F] font-semibold transition-all"
-                    >
-                      <GithubIcon className="w-3.5 h-3.5" />
-                      <span>VIEW ON GITHUB →</span>
-                    </a>
-                  ) : (
-                    <span className="text-[11px] font-mono text-[#8B949E]">
-                      Hardware Lab Prototype
-                    </span>
-                  )}
-                </div>
-
+        {/* SECTION 1: Featured Builds with Visual Previews (Top Grid) */}
+        {projectsWithImages.length > 0 && (
+          <div className="space-y-4 mb-10">
+            {projectsWithoutImages.length > 0 && (
+              <div className="flex items-center gap-2 pb-1 text-xs font-mono text-[#00D9FF]">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span className="font-semibold uppercase tracking-wider">FEATURED BUILDS & TELEMETRY PREVIEWS ({projectsWithImages.length})</span>
               </div>
-            );
-          })}
-        </div>
+            )}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+              {projectsWithImages.map(project => renderProjectCard(project, true))}
+            </div>
+          </div>
+        )}
+
+        {/* SECTION 2: Security Research & Lab Protocols (Shifted Down Below) */}
+        {projectsWithoutImages.length > 0 && (
+          <div className="space-y-4">
+            {projectsWithImages.length > 0 && (
+              <div className="pt-6 border-t border-[#1F2937]/80 flex items-center justify-between">
+                <div className="flex items-center gap-2 text-xs font-mono text-[#8B949E]">
+                  <Layers className="w-3.5 h-3.5 text-[#00E676]" />
+                  <span className="font-semibold uppercase tracking-wider text-[#E6EDF3]">ADDITIONAL RESEARCH BUILDS & PROTOCOLS ({projectsWithoutImages.length})</span>
+                </div>
+                <span className="text-[11px] font-mono text-[#8B949E]">Hardware & Machine Learning Nodes</span>
+              </div>
+            )}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+              {projectsWithoutImages.map(project => renderProjectCard(project, false))}
+            </div>
+          </div>
+        )}
 
         {/* Bottom CTA to all GitHub work */}
         <div className="mt-12 p-6 rounded-xl bg-[#0D1117] border border-[#1F2937] flex flex-col sm:flex-row items-center justify-between gap-4">
