@@ -1,16 +1,29 @@
 # Sanjam Bhardwaj — Cybersecurity Portfolio & Interactive CV
 
-A high-performance, responsive personal cybersecurity portfolio website for **Sanjam Bhardwaj**, designed with a modern SOC/Linux terminal aesthetic and deployed as a static website on **Vercel** (`(https://sudosanjam.vercel.app/)`).
+A high-performance, responsive personal cybersecurity portfolio website for **Sanjam Bhardwaj**, designed with a modern SOC/Linux terminal aesthetic and deployed as a static website on **Vercel** ([sudosanjam.vercel.app](https://sudosanjam.vercel.app/)).
 
 ---
 
 ## 🛡️ Professional Identity
 
-- **Primary Title**: Cybersecurity Enthusiast
-- **Supporting Title**: Security Engineering · Networking · Linux · Ethical Hacking
+- **Primary Title**: Cybersecurity Enthusiast & IT Student
+- **Supporting Title**: Security Engineering · Networking · Linux · Python Automation · Wireless Research
 - **Core Narrative**: *"Building, breaking, analyzing and securing systems."*
 - **Primary Purpose**: Explore → Understand → Inspect work on GitHub → Contact directly.
 - **Note**: The portfolio acts as an interactive CV. Traditional CVs are provided upon direct contact.
+
+---
+
+## 📸 Featured Projects & Telemetry Previews
+
+| Project | Telemetry / Output | Direct Repository |
+|---|---|---|
+| **01. Wireless Analyzer** | Tactical canvas radar & local offline web dashboard (`http://127.0.0.1:8000`) | [sudosanjam/wireless-analyzer](https://github.com/sudosanjam/wireless-analyzer) |
+| **02. Alpha** | Termux-native rootless wireless observation TUI with live contact tracking | [sudosanjam/Alpha](https://github.com/sudosanjam/Alpha) |
+| **03. TP-Link AC600 Driver Suite (tp-driver)** | Diagnostic CLI verifying RTL8821AU detection & monitor mode | [sudosanjam/tp-driver](https://github.com/sudosanjam/tp-driver) |
+| **04. Kali Linux Post-Install Script** | Modular CLI bootstrap flags for dev, containers & reversing | [sudosanjam/kali-setup](https://github.com/sudosanjam/kali-setup) |
+| **05. Termux Dev & Pentest Suite** | Automated non-root environment setup & verification banner | [sudosanjam/Termux-Setup](https://github.com/sudosanjam/Termux-Setup) |
+| **06. BLE / Wi-Fi / RF Hardware Node** | Physical ESP32 dual-antenna prototype for RF protocol analysis | *Hardware Lab Prototype* |
 
 ---
 
@@ -19,6 +32,13 @@ A high-performance, responsive personal cybersecurity portfolio website for **Sa
 ```
 webcv/
 ├── public/
+│   ├── images/                 # Project screenshots & hardware lab telemetry photos
+│   │   ├── alpha-preview.png
+│   │   ├── wireless-analyzer-preview.png
+│   │   ├── tp-driver-preview.png
+│   │   ├── kali-setup-preview.png
+│   │   ├── termux-setup-preview.jpg
+│   │   └── rf-hardware-bench.jpg
 │   └── favicon.svg             # Terminal prompt cyber icon
 ├── src/
 │   ├── components/             # Reusable React components
@@ -29,18 +49,18 @@ webcv/
 │   │   ├── SecurityFocus.jsx   # 6 core security domain cards
 │   │   ├── SecurityArsenal.jsx # Grouped technical toolchain cards
 │   │   ├── Experience.jsx      # Vertical timeline (2020-2026) + milestone progression
-│   │   ├── Projects.jsx        # 8 featured projects with category filter tabs
+│   │   ├── Projects.jsx        # 12 featured projects with image preview frames & lightboxes
 │   │   ├── SecurityLab.jsx     # SOC lab environment dashboard
-│   │   ├── HardwareMap.jsx     # Hardware topology & microcontroller tree visual
+│   │   ├── HardwareMap.jsx     # Microcontroller tree & physical RF testbench showcase
 │   │   ├── Certifications.jsx  # 2x2 primary credential grid + expandable training
 │   │   ├── Research.jsx        # IEEE Threat Modeling publication showcase
 │   │   ├── Education.jsx       # Amity University B.Tech CSE details
-│   │   ├── GithubSection.jsx   # Public GitHub repositories & sudosanjam profile
+│   │   ├── GithubSection.jsx   # 8 Public GitHub repositories & sudosanjam profile
 │   │   ├── Contact.jsx         # Contact channels, mailto trigger, and CV info
 │   │   └── Footer.jsx          # "Stay curious. Stay secure." + quick links
-│   ├── data/                   # Data layer (EDIT YOUR CONTENT HERE!)
+│   ├── data/                   # Data layer
 │   │   ├── experience.js       # Verified cybersecurity internships & timeline
-│   │   ├── projects.js         # Security research & hardware project definitions
+│   │   ├── projects.js         # Security research & hardware project definitions (12 projects)
 │   │   ├── certifications.js   # Primary & additional certifications
 │   │   ├── skills.js           # Security focus areas & grouped arsenal utilities
 │   │   ├── lab.js              # Hardware lab tree & testbench configuration
@@ -85,7 +105,7 @@ npm run preview
 
 ---
 
-## 🖥️ How the Interactive Terminal Works
+## 🖥️ Interactive Terminal Sandbox
 
 The terminal sandbox in the Hero section (`src/components/Terminal.jsx`) is a simulated frontend command line that provides rich in-terminal outputs without jumping away from the current view.
 
@@ -94,12 +114,12 @@ The terminal sandbox in the Hero section (`src/components/Terminal.jsx`) is a si
 - `help`: Lists all available commands with descriptions
 - `skills`: Displays core focus areas & technical arsenal breakdown
 - `experience`: Displays the 5 verified cybersecurity internships (2020–2026)
-- `projects`: Displays the 8 cybersecurity hardware & software projects
+- `projects`: Displays the 12 cybersecurity hardware & software projects
 - `lab`: Displays security lab environment status & hardware topology
 - `certifications`: Displays IIT, Cisco & EC-Council credentials
 - `research`: Displays IEEE and academic publications
 - `education`: Displays Amity University B.Tech CSE details and CGPA
-- `github`: Displays public repository links
+- `github`: Displays 8 public repository direct links
 - `contact`: Displays email (`sanjambhardwaj3@gmail.com`), LinkedIn, and contact info
 - `clear`: Clears the terminal screen output
 
