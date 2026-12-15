@@ -132,34 +132,31 @@ export default function Navbar({ activeSection, onNavigate }) {
             {settingsOpen && (
               <div className="absolute right-0 top-12 w-52 rounded-xl bg-[#161922]/95 backdrop-blur-xl border border-[#262B38] shadow-2xl p-2 z-50">
                 <div className="px-2.5 py-1.5 text-[10px] font-mono uppercase tracking-widest text-[#9BA3B4] border-b border-[#262B38]/60 mb-1">
-                  Theme Palette
+                  Accent Palette
                 </div>
-                <button
-                  type="button"
-                  onClick={() => { setTheme('obsidian'); setSettingsOpen(false); }}
-                  className={`w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-mono transition-colors cursor-pointer ${
-                    theme === 'obsidian' ? 'bg-[#89B4FA]/15 text-[#F0F2F5]' : 'text-[#9BA3B4] hover:bg-[#1C202C] hover:text-[#F0F2F5]'
-                  }`}
-                >
-                  <span className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-[#89B4FA] border border-white/20"></span>
-                    Pastel Obsidian
-                  </span>
-                  {theme === 'obsidian' && <Check className="w-3.5 h-3.5 text-[#89B4FA]" />}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => { setTheme('mocha'); setSettingsOpen(false); }}
-                  className={`w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-mono transition-colors cursor-pointer mt-0.5 ${
-                    theme === 'mocha' ? 'bg-[#89B4FA]/15 text-[#F0F2F5]' : 'text-[#9BA3B4] hover:bg-[#1C202C] hover:text-[#F0F2F5]'
-                  }`}
-                >
-                  <span className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-[#D4A373] border border-white/20"></span>
-                    Coffee / Mocha
-                  </span>
-                  {theme === 'mocha' && <Check className="w-3.5 h-3.5 text-[#89B4FA]" />}
-                </button>
+                {[
+                  { id: 'obsidian', label: 'Obsidian', color: '#89B4FA' },
+                  { id: 'mocha', label: 'Coffee / Mocha', color: '#D4A373' },
+                  { id: 'emerald', label: 'Emerald', color: '#6EE7B7' },
+                  { id: 'amethyst', label: 'Amethyst', color: '#C084FC' },
+                  { id: 'ruby', label: 'Ruby', color: '#F38BA8' },
+                  { id: 'sapphire', label: 'Sapphire', color: '#7DD3FC' },
+                ].map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => { setTheme(t.id); setSettingsOpen(false); }}
+                    className={`w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-mono transition-colors cursor-pointer mt-0.5 ${
+                      theme === t.id ? 'bg-[#89B4FA]/15 text-[#F0F2F5]' : 'text-[#9BA3B4] hover:bg-[#1C202C] hover:text-[#F0F2F5]'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2">
+                      <span className="w-3 h-3 rounded-full border border-white/20" style={{ backgroundColor: t.color }}></span>
+                      {t.label}
+                    </span>
+                    {theme === t.id && <Check className="w-3.5 h-3.5 text-[#89B4FA]" />}
+                  </button>
+                ))}
               </div>
             )}
           </div>

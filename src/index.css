@@ -4,56 +4,54 @@
 
 :root {
   color-scheme: dark;
+  --accent-1: #89B4FA;
+  --accent-2: #94E2D5;
 }
 
-/* True Coffee / Mocha Pastel Theme (inspired by Morphix Coffee palette) */
-html[data-theme="mocha"] body {
-  background-color: #120E0C !important;
-  color: #F5EFEA !important;
+html[data-theme="mocha"] {
+  --accent-1: #D4A373;
+  --accent-2: #E6CCB2;
 }
 
-html[data-theme="mocha"] [class*="bg-[#0F1117]"] {
-  background-color: #120E0C !important;
+html[data-theme="emerald"] {
+  --accent-1: #6EE7B7;
+  --accent-2: #A7F3D0;
 }
 
-html[data-theme="mocha"] [class*="bg-[#161922]"] {
-  background-color: #1B1512 !important;
+html[data-theme="amethyst"] {
+  --accent-1: #C084FC;
+  --accent-2: #F5C2E7;
 }
 
-html[data-theme="mocha"] [class*="bg-[#1C202C]"] {
-  background-color: #241C18 !important;
+html[data-theme="ruby"] {
+  --accent-1: #F38BA8;
+  --accent-2: #F2CDCD;
 }
 
-html[data-theme="mocha"] [class*="border-[#262B38]"] {
-  border-color: #332822 !important;
+html[data-theme="sapphire"] {
+  --accent-1: #7DD3FC;
+  --accent-2: #93C5FD;
 }
 
-html[data-theme="mocha"] [class*="text-[#F0F2F5]"] {
-  color: #F5EFEA !important;
+/* Apply selected pastel accent while keeping the neutral dark background */
+html[data-theme]:not([data-theme="obsidian"]) [class*="text-[#89B4FA]"] {
+  color: var(--accent-1) !important;
 }
 
-html[data-theme="mocha"] [class*="text-[#9BA3B4]"] {
-  color: #B5A499 !important;
+html[data-theme]:not([data-theme="obsidian"]) [class*="bg-[#89B4FA]"] {
+  background-color: var(--accent-1) !important;
 }
 
-html[data-theme="mocha"] [class*="text-[#89B4FA]"] {
-  color: #E0A96D !important;
+html[data-theme]:not([data-theme="obsidian"]) [class*="border-[#89B4FA]"] {
+  border-color: var(--accent-1) !important;
 }
 
-html[data-theme="mocha"] [class*="bg-[#89B4FA]"] {
-  background-color: #E0A96D !important;
+html[data-theme]:not([data-theme="obsidian"]) [class*="text-[#94E2D5]"] {
+  color: var(--accent-2) !important;
 }
 
-html[data-theme="mocha"] [class*="border-[#89B4FA]"] {
-  border-color: #E0A96D !important;
-}
-
-html[data-theme="mocha"] [class*="text-[#94E2D5]"] {
-  color: #F3D5B5 !important;
-}
-
-html[data-theme="mocha"] [class*="bg-[#94E2D5]"] {
-  background-color: #F3D5B5 !important;
+html[data-theme]:not([data-theme="obsidian"]) [class*="bg-[#94E2D5]"] {
+  background-color: var(--accent-2) !important;
 }
 
 body {
