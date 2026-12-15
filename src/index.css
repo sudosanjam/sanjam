@@ -34,23 +34,23 @@ html[data-theme="sapphire"] {
 }
 
 /* Apply selected pastel accent while keeping the neutral dark background */
-html[data-theme]:not([data-theme="obsidian"]) [class*="text-[#89B4FA]"] {
+html[data-theme]:not([data-theme="obsidian"]) .text-\[\#89B4FA\] {
   color: var(--accent-1) !important;
 }
 
-html[data-theme]:not([data-theme="obsidian"]) [class*="bg-[#89B4FA]"] {
+html[data-theme]:not([data-theme="obsidian"]) .bg-\[\#89B4FA\] {
   background-color: var(--accent-1) !important;
 }
 
-html[data-theme]:not([data-theme="obsidian"]) [class*="border-[#89B4FA]"] {
+html[data-theme]:not([data-theme="obsidian"]) .border-\[\#89B4FA\] {
   border-color: var(--accent-1) !important;
 }
 
-html[data-theme]:not([data-theme="obsidian"]) [class*="text-[#94E2D5]"] {
+html[data-theme]:not([data-theme="obsidian"]) .text-\[\#94E2D5\] {
   color: var(--accent-2) !important;
 }
 
-html[data-theme]:not([data-theme="obsidian"]) [class*="bg-[#94E2D5]"] {
+html[data-theme]:not([data-theme="obsidian"]) .bg-\[\#94E2D5\] {
   background-color: var(--accent-2) !important;
 }
 
