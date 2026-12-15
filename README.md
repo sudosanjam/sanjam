@@ -18,12 +18,15 @@ A high-performance, responsive personal cybersecurity portfolio website for **Sa
 
 | Project | Telemetry / Output | Direct Repository |
 |---|---|---|
-| **01. Wireless Analyzer** | Tactical canvas radar & local offline web dashboard (`http://127.0.0.1:8000`) | [sudosanjam/wireless-analyzer](https://github.com/sudosanjam/wireless-analyzer) |
-| **02. Alpha** | Termux-native rootless wireless observation TUI with live contact tracking | [sudosanjam/Alpha](https://github.com/sudosanjam/Alpha) |
-| **03. TP-Link AC600 Driver Suite (tp-driver)** | Diagnostic CLI verifying RTL8821AU detection & monitor mode | [sudosanjam/tp-driver](https://github.com/sudosanjam/tp-driver) |
-| **04. Kali Linux Post-Install Script** | Modular CLI bootstrap flags for dev, containers & reversing | [sudosanjam/kali-setup](https://github.com/sudosanjam/kali-setup) |
-| **05. Termux Dev & Pentest Suite** | Automated non-root environment setup & verification banner | [sudosanjam/Termux-Setup](https://github.com/sudosanjam/Termux-Setup) |
-| **06. BLE / Wi-Fi / RF Hardware Node** | Physical ESP32 dual-antenna prototype for RF protocol analysis | *Hardware Lab Prototype* |
+| **01. LANShare** | 100% offline local-network sharing utility with WebSocket sync & tray controls | [sudosanjam/LANShare](https://github.com/sudosanjam/LANShare) |
+| **02. Morphix** | Universal offline file conversion suite with PDF Dark Mode, Web GUI & CLI | [sudosanjam/Morphix](https://github.com/sudosanjam/Morphix) |
+| **03. Vault** | Local-first personal knowledge graph with Markdown + YAML & atmospheric themes | [sudosanjam/Vault](https://github.com/sudosanjam/Vault) |
+| **04. Wireless Analyzer** | Tactical canvas radar & local offline web dashboard (`http://127.0.0.1:8000`) | [sudosanjam/wireless-analyzer](https://github.com/sudosanjam/wireless-analyzer) |
+| **05. Alpha** | Termux-native rootless wireless observation TUI with live contact tracking | [sudosanjam/Alpha](https://github.com/sudosanjam/Alpha) |
+| **06. TP-Link AC600 Driver Suite (tp-driver)** | Diagnostic CLI verifying RTL8821AU detection & monitor mode | [sudosanjam/tp-driver](https://github.com/sudosanjam/tp-driver) |
+| **07. Kali Linux Post-Install Script** | Modular CLI bootstrap flags for dev, containers & reversing | [sudosanjam/kali-setup](https://github.com/sudosanjam/kali-setup) |
+| **08. Termux Dev & Pentest Suite** | Automated non-root environment setup & verification banner | [sudosanjam/Termux-Setup](https://github.com/sudosanjam/Termux-Setup) |
+| **09. BLE / Wi-Fi / RF Hardware Node** | Physical ESP32 dual-antenna prototype for RF protocol analysis | *Hardware Lab Prototype* |
 
 ---
 
@@ -69,7 +72,7 @@ webcv/
 │   ├── main.jsx                # Application root mount
 │   └── index.css               # Tailwind directives, custom scrollbars, and cyber styling
 ├── index.html                  # SEO metadata, Open Graph tags & Google Fonts
-├── tailwind.config.js          # Color palette (#080A0F, #00D9FF, etc.) & font stacks
+├── tailwind.config.js          # Pastel cyber palette (#0F1117, #89B4FA, #94E2D5) & font stacks
 ├── vite.config.js              # Vite build config with relative base for GitHub Pages
 └── package.json                # Project dependencies and build scripts
 ```
