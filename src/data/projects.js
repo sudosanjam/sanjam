@@ -22,6 +22,9 @@ export const projects = [
     githubUrl: "https://github.com/sudosanjam/LANShare",
     hasGithub: true,
     repoName: "sudosanjam/LANShare",
+    imagePreview: "/images/lanshare-preview.jpg",
+    imageCaption: "LANShare web interface showing real-time WebSocket clipboard sync, drag-and-drop file sharing, and connected LAN device status.",
+    imageType: "dashboard",
     details: {
       overview: "A 100% offline, self-hosted local-network sharing utility built with FastAPI, SQLite (WAL mode), and real-time WebSockets. Operates exclusively over your LAN with zero internet connection, cloud accounts, or external CDNs, featuring dual-boot Windows NTFS support and one-click tray controls.",
       highlights: [
@@ -44,6 +47,9 @@ export const projects = [
     githubUrl: "https://github.com/sudosanjam/Morphix",
     hasGithub: true,
     repoName: "sudosanjam/Morphix",
+    imagePreview: "/images/morphix-preview.jpg",
+    imageCaption: "Morphix All-in-One Studio (Emerald Pine palette) with local drag-and-drop conversion for images, audio, documents, and spreadsheets.",
+    imageType: "dashboard",
     details: {
       overview: "A purpose-built desktop and CLI utility for converting, optimizing, and transforming images, audio, documents, spreadsheets, and structured data locally. Powered by a unified Python conversion core, FastAPI/Uvicorn server, and pre-flight decoder validation.",
       highlights: [
@@ -66,6 +72,9 @@ export const projects = [
     githubUrl: "https://github.com/sudosanjam/Vault",
     hasGithub: true,
     repoName: "sudosanjam/Vault",
+    imagePreview: "/images/vault-preview.jpg",
+    imageCaption: "Vault local-first knowledge graph displaying interconnected cybersecurity notes, backlinks, and node inspector.",
+    imageType: "dashboard",
     details: {
       overview: "A production-quality, local-first personal knowledge graph system where every note is an independently addressable Markdown node with YAML frontmatter. Features Apple Pro-inspired atmospheric palettes (Obsidian, Sapphire, Emerald, Amethyst, Ruby, Coffee) and cross-platform Windows/Linux installers.",
       highlights: [

@@ -6,12 +6,54 @@
   color-scheme: dark;
 }
 
-html[data-theme="mocha"] {
-  filter: sepia(0.28) hue-rotate(-14deg) saturate(0.95) brightness(0.97);
+/* True Coffee / Mocha Pastel Theme (inspired by Morphix Coffee palette) */
+html[data-theme="mocha"] body {
+  background-color: #120E0C !important;
+  color: #F5EFEA !important;
 }
 
-html[data-theme="mocha"] img {
-  filter: sepia(0) hue-rotate(14deg) saturate(1.05);
+html[data-theme="mocha"] [class*="bg-[#0F1117]"] {
+  background-color: #120E0C !important;
+}
+
+html[data-theme="mocha"] [class*="bg-[#161922]"] {
+  background-color: #1B1512 !important;
+}
+
+html[data-theme="mocha"] [class*="bg-[#1C202C]"] {
+  background-color: #241C18 !important;
+}
+
+html[data-theme="mocha"] [class*="border-[#262B38]"] {
+  border-color: #332822 !important;
+}
+
+html[data-theme="mocha"] [class*="text-[#F0F2F5]"] {
+  color: #F5EFEA !important;
+}
+
+html[data-theme="mocha"] [class*="text-[#9BA3B4]"] {
+  color: #B5A499 !important;
+}
+
+html[data-theme="mocha"] [class*="text-[#89B4FA]"] {
+  color: #E0A96D !important;
+}
+
+html[data-theme="mocha"] [class*="bg-[#89B4FA]"] {
+  background-color: #E0A96D !important;
+}
+
+html[data-theme="mocha"] [class*="border-[#89B4FA]"] {
+  border-color: #E0A96D !important;
+}
+
+html[data-theme="mocha"] [class*="text-[#94E2D5]"] {
+  color: #F3D5B5 !important;
+}
+
+html[data-theme="mocha"] [class*="bg-[#94E2D5]"] {
+  background-color: #F3D5B5 !important;
 }
 
 body {

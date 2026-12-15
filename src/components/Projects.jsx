@@ -16,6 +16,9 @@ export default function Projects() {
   const projectsWithoutImages = filteredProjects.filter(p => !Boolean(p.imagePreview));
 
   const getWindowHeader = (project) => {
+    if (project.id === "proj-lanshare") return "192.168.1.56:8080 // LANSHARE";
+    if (project.id === "proj-morphix") return "morphix // ALL-IN-ONE STUDIO (EMERALD)";
+    if (project.id === "proj-vault") return "vault // KNOWLEDGE GRAPH";
     if (project.id === "proj-01") return "127.0.0.1:8000 // WIRELESS-ANALYZER";
     if (project.id === "proj-02") return "alpha // TERMUX WIRELESS OBSERVATION (ROOTLESS)";
     if (project.id === "proj-03") return "tp-driver.sh --status // ADAPTER DIAGNOSTICS";

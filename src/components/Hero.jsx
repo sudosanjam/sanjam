@@ -35,15 +35,19 @@ export default function Hero({ onNavigate }) {
             </div>
 
             {/* Main Headline with Aesthetic Portrait */}
-            <div className="flex flex-col sm:flex-row sm:items-center gap-5 pt-1">
-              <div className="relative flex-shrink-0 w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border border-[#262B38] bg-[#161922] shadow-[0_8px_30px_rgba(137,180,250,0.12)] ring-1 ring-white/10">
-                <img
-                  src="/images/profile.jpg"
-                  alt="Sanjam Bhardwaj"
-                  className="w-full h-full object-cover object-top"
-                />
+            <div className="flex flex-col sm:flex-row sm:items-stretch gap-5 pt-1">
+              <div className="flex flex-col items-center justify-between flex-shrink-0 w-28 sm:w-32">
+                <div className="w-full h-1 rounded-full bg-gradient-to-r from-[#89B4FA] to-[#94E2D5] opacity-80 mb-2"></div>
+                <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border border-[#262B38] bg-[#161922] shadow-[0_8px_30px_rgba(137,180,250,0.12)] ring-1 ring-white/10">
+                  <img
+                    src="/images/profile.jpg"
+                    alt="Sanjam Bhardwaj"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <div className="w-full h-1 rounded-full bg-gradient-to-r from-[#94E2D5] to-[#89B4FA] opacity-80 mt-2"></div>
               </div>
-              <div className="space-y-1.5">
+              <div className="space-y-1.5 flex flex-col justify-center">
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#F0F2F5] leading-none">
                   SANJAM <span className="text-[#89B4FA] drop-shadow-[0_0_25px_rgba(137,180,250,0.3)]">BHARDWAJ</span>
                 </h1>
