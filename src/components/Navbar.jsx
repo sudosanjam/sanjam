@@ -50,8 +50,8 @@ export default function Navbar({ activeSection, onNavigate }) {
     <header 
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled 
-          ? 'bg-[#080A0F]/95 backdrop-blur-lg border-b border-[#1F2937] shadow-xl py-2.5' 
-          : 'bg-[#080A0F]/85 backdrop-blur-md border-b border-[#1F2937]/50 py-3.5'
+          ? 'bg-[#0F1117]/95 backdrop-blur-lg border-b border-[#262B38] shadow-xl py-2.5' 
+          : 'bg-[#0F1117]/85 backdrop-blur-md border-b border-[#262B38]/50 py-3.5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
@@ -64,15 +64,15 @@ export default function Navbar({ activeSection, onNavigate }) {
             className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none flex-shrink-0 mr-2 xl:mr-4 cursor-pointer"
             aria-label="Sanjam Bhardwaj Home"
           >
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#0D1117] border border-[#00D9FF]/40 flex items-center justify-center font-mono text-[#00D9FF] font-bold text-xs sm:text-sm group-hover:border-[#00D9FF] group-hover:shadow-[0_0_15px_rgba(0,217,255,0.4)] transition-all">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#161922] border border-[#89B4FA]/40 flex items-center justify-center font-mono text-[#89B4FA] font-bold text-xs sm:text-sm group-hover:border-[#89B4FA] group-hover:shadow-[0_0_15px_rgba(137,180,250,0.4)] transition-all">
               SB_
             </div>
             <div className="flex flex-col">
-              <span className="font-mono font-bold text-xs sm:text-sm tracking-wider text-[#E6EDF3] group-hover:text-[#00D9FF] transition-colors leading-tight whitespace-nowrap">
+              <span className="font-mono font-bold text-xs sm:text-sm tracking-wider text-[#F0F2F5] group-hover:text-[#89B4FA] transition-colors leading-tight whitespace-nowrap">
                 SANJAM BHARDWAJ
               </span>
-              <span className="font-mono text-[9px] sm:text-[10px] text-[#8B949E] tracking-widest flex items-center gap-1 mt-0.5 whitespace-nowrap">
-                <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#00E676] animate-pulse"></span>
+              <span className="font-mono text-[9px] sm:text-[10px] text-[#9BA3B4] tracking-widest flex items-center gap-1 mt-0.5 whitespace-nowrap">
+                <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#94E2D5] animate-pulse"></span>
                 SEC_LAB // ONLINE
               </span>
             </div>
@@ -89,8 +89,8 @@ export default function Navbar({ activeSection, onNavigate }) {
                   onClick={() => handleNavClick(item.id)}
                   className={`px-2 xl:px-2.5 2xl:px-3 py-1.5 text-[11px] xl:text-xs font-mono tracking-wider transition-all rounded-md cursor-pointer whitespace-nowrap flex-shrink-0 select-none ${
                     isActive
-                      ? 'text-[#00D9FF] bg-[#00D9FF]/15 border border-[#00D9FF]/40 shadow-[0_0_10px_rgba(0,217,255,0.25)] font-semibold'
-                      : 'text-[#8B949E] hover:text-[#E6EDF3] hover:bg-[#111820] border border-transparent'
+                      ? 'text-[#89B4FA] bg-[#89B4FA]/15 border border-[#89B4FA]/40 shadow-[0_0_10px_rgba(137,180,250,0.25)] font-semibold'
+                      : 'text-[#9BA3B4] hover:text-[#F0F2F5] hover:bg-[#1C202C] border border-transparent'
                   }`}
                 >
                   {item.label}
@@ -104,7 +104,7 @@ export default function Navbar({ activeSection, onNavigate }) {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 sm:p-2.5 rounded-lg bg-[#0D1117] border border-[#1F2937] text-[#8B949E] hover:text-[#00D9FF] hover:border-[#00D9FF]/40 focus:outline-none cursor-pointer"
+              className="p-2 sm:p-2.5 rounded-lg bg-[#161922] border border-[#262B38] text-[#9BA3B4] hover:text-[#89B4FA] hover:border-[#89B4FA]/40 focus:outline-none cursor-pointer"
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
             >
@@ -117,8 +117,8 @@ export default function Navbar({ activeSection, onNavigate }) {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#080A0F]/98 border-b border-[#1F2937] backdrop-blur-2xl px-5 pt-4 pb-6 space-y-2 shadow-2xl animate-in fade-in slide-in-from-top-4 duration-200">
-          <div className="grid grid-cols-2 gap-1.5 pb-4 mb-3 border-b border-[#1F2937]/70">
+        <div className="lg:hidden bg-[#0F1117]/98 border-b border-[#262B38] backdrop-blur-2xl px-5 pt-4 pb-6 space-y-2 shadow-2xl animate-in fade-in slide-in-from-top-4 duration-200">
+          <div className="grid grid-cols-2 gap-1.5 pb-4 mb-3 border-b border-[#262B38]/70">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
               return (
@@ -128,20 +128,20 @@ export default function Navbar({ activeSection, onNavigate }) {
                   onClick={() => handleNavClick(item.id)}
                   className={`text-left px-3.5 py-2.5 text-xs font-mono tracking-wider rounded-lg transition-all flex items-center justify-between whitespace-nowrap ${
                     isActive
-                      ? 'text-[#00D9FF] bg-[#00D9FF]/15 border border-[#00D9FF]/40 font-semibold'
-                      : 'text-[#8B949E] hover:text-[#E6EDF3] hover:bg-[#111820]'
+                      ? 'text-[#89B4FA] bg-[#89B4FA]/15 border border-[#89B4FA]/40 font-semibold'
+                      : 'text-[#9BA3B4] hover:text-[#F0F2F5] hover:bg-[#1C202C]'
                   }`}
                 >
                   <span>{item.label}</span>
-                  {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#00D9FF]"></span>}
+                  {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#89B4FA]"></span>}
                 </button>
               );
             })}
           </div>
 
-          <div className="flex items-center justify-between pt-2 px-1 text-xs font-mono text-[#8B949E]">
+          <div className="flex items-center justify-between pt-2 px-1 text-xs font-mono text-[#9BA3B4]">
             <span className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#00E676] animate-pulse"></span>
+              <span className="w-2 h-2 rounded-full bg-[#94E2D5] animate-pulse"></span>
               PORTFOLIO ACTIVE
             </span>
             <div className="flex gap-4">
@@ -149,7 +149,7 @@ export default function Navbar({ activeSection, onNavigate }) {
                 href="https://github.com/sudosanjam"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#00D9FF] hover:underline"
+                className="text-[#89B4FA] hover:underline"
               >
                 GitHub
               </a>
@@ -157,7 +157,7 @@ export default function Navbar({ activeSection, onNavigate }) {
                 href="https://www.linkedin.com/in/sanjambhardwaj/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#00D9FF] hover:underline"
+                className="text-[#89B4FA] hover:underline"
               >
                 LinkedIn
               </a>

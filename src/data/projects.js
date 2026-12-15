@@ -1,7 +1,8 @@
 export const projectFilters = [
   "ALL",
-  "WIRELESS SECURITY",
+  "LOCAL-FIRST",
   "NETWORK SECURITY",
+  "WIRELESS SECURITY",
   "LINUX",
   "AUTOMATION",
   "OFFENSIVE SECURITY",
@@ -11,8 +12,73 @@ export const projectFilters = [
 
 export const projects = [
   {
-    id: "proj-01",
+    id: "proj-lanshare",
     num: "01",
+    title: "LANShare",
+    categories: ["LOCAL-FIRST", "NETWORK SECURITY", "AUTOMATION"],
+    description: "Fast, privacy-focused, zero-cloud local-network sharing utility for Windows and LAN devices with real-time WebSocket sync and system tray controls.",
+    technologies: ["Python", "FastAPI", "WebSockets", "SQLite (WAL)", "Windows System Tray", "Zero-Cloud LAN"],
+    responsibleUse: "Private, offline-first file and clipboard sharing across local area networks without external cloud dependencies.",
+    githubUrl: "https://github.com/sudosanjam/LANShare",
+    hasGithub: true,
+    repoName: "sudosanjam/LANShare",
+    details: {
+      overview: "A 100% offline, self-hosted local-network sharing utility built with FastAPI, SQLite (WAL mode), and real-time WebSockets. Operates exclusively over your LAN with zero internet connection, cloud accounts, or external CDNs, featuring dual-boot Windows NTFS support and one-click tray controls.",
+      highlights: [
+        "100% Offline & Self-Hosted: Zero internet, cloud accounts, or external APIs",
+        "Real-Time WebSocket Sync: Instant bidirectional updates across PCs, phones, and tablets",
+        "Windows System Tray & One-Click Launchers: Copy LAN links, toggle CLI, and manage storage from the tray",
+        "Dual-Boot Windows Ready: Isolated virtual environments sharing a single SQLite database & storage",
+        "Customizable Jewel-Toned Themes & Direct File/Image Renaming across connected devices"
+      ]
+    }
+  },
+  {
+    id: "proj-morphix",
+    num: "02",
+    title: "Morphix — Universal Offline File Conversion Suite",
+    categories: ["LOCAL-FIRST", "AUTOMATION", "LINUX"],
+    description: "High-performance, privacy-first cross-platform file conversion, optimization, and document processing utility with a local Web GUI and CLI.",
+    technologies: ["Python 3", "FastAPI", "Uvicorn", "Pillow", "pypdf", "CLI & Web GUI"],
+    responsibleUse: "100% offline media and document transformation with zero network telemetry or third-party uploads.",
+    githubUrl: "https://github.com/sudosanjam/Morphix",
+    hasGithub: true,
+    repoName: "sudosanjam/Morphix",
+    details: {
+      overview: "A purpose-built desktop and CLI utility for converting, optimizing, and transforming images, audio, documents, spreadsheets, and structured data locally. Powered by a unified Python conversion core, FastAPI/Uvicorn server, and pre-flight decoder validation.",
+      highlights: [
+        "Strictly Offline & Private: 100% local processing with zero network calls or tracking",
+        "PDF Dark Mode & Reader Themes: Convert light PDFs to OLED black, charcoal, sepia, or slate with custom DPI",
+        "Multi-Format & Batch Processing: Raster images, EBU R128 audio, documents, and multi-page Image-to-PDF compilation",
+        "Pre-Flight Validation & Safe Defaults: Deep decoder validation with automatic collision-safe naming",
+        "Native Windows Executables (Setup.exe, Morphix.exe, Update.exe) & System Tray integration"
+      ]
+    }
+  },
+  {
+    id: "proj-vault",
+    num: "03",
+    title: "Vault — Local-First Personal Knowledge Graph",
+    categories: ["LOCAL-FIRST", "RESEARCH", "AUTOMATION"],
+    description: "Private, graph-native personal knowledge management system storing every note as plaintext Markdown with YAML frontmatter and zero cloud dependencies.",
+    technologies: ["TypeScript", "React", "Python", "Markdown + YAML", "Knowledge Graph", "Cross-Platform"],
+    responsibleUse: "Plaintext-durable, local-first knowledge management and research synthesis with full data ownership.",
+    githubUrl: "https://github.com/sudosanjam/Vault",
+    hasGithub: true,
+    repoName: "sudosanjam/Vault",
+    details: {
+      overview: "A production-quality, local-first personal knowledge graph system where every note is an independently addressable Markdown node with YAML frontmatter. Features Apple Pro-inspired atmospheric palettes (Obsidian, Sapphire, Emerald, Amethyst, Ruby, Coffee) and cross-platform Windows/Linux installers.",
+      highlights: [
+        "Local-First & Plaintext-Durable: Standard Markdown + YAML frontmatter with zero cloud lock-in",
+        "Graph-Native Architecture: Independently addressable note nodes for interconnected research",
+        "6 Atmospheric Color Palettes: Obsidian, Sapphire, Emerald, Amethyst, Ruby, and Coffee",
+        "Cross-Platform Installers: Native Windows executables (setup.exe, vault.exe, update.exe) & Linux distro auto-detection"
+      ]
+    }
+  },
+  {
+    id: "proj-01",
+    num: "04",
     title: "Wireless Analyzer",
     categories: ["WIRELESS SECURITY", "NETWORK SECURITY", "RESEARCH", "AUTOMATION"],
     description: "Kali Linux-first passive wireless signal observation & environmental analysis platform with a 100% local, offline-first web dashboard.",

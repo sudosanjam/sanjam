@@ -77,7 +77,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#080A0F] text-[#E6EDF3] flex flex-col selection:bg-[#00D9FF]/20 selection:text-[#00D9FF]">
+    <div className="min-h-screen bg-[#0F1117] text-[#F0F2F5] flex flex-col selection:bg-[#89B4FA]/20 selection:text-[#89B4FA]">
       {/* Fixed Sticky Header / Navigation */}
       <Navbar activeSection={activeSection} onNavigate={navigateToSection} />
 
