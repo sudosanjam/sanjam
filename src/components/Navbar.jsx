@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Menu, X, Settings, Check } from 'lucide-react';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'HOME' },
@@ -19,6 +19,24 @@ const NAV_ITEMS = [
 export default function Navbar({ activeSection, onNavigate }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [theme, setTheme] = useState(() => localStorage.getItem('webcv-theme') || 'obsidian');
+  const settingsRef = useRef(null);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('webcv-theme', theme);
+  }, [theme]);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (settingsRef.current && !settingsRef.current.contains(e.target)) {
+        setSettingsOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -98,6 +116,53 @@ export default function Navbar({ activeSection, onNavigate }) {
               );
             })}
           </nav>
+
+          {/* Theme Settings Gear (Top Right) */}
+          <div className="relative flex items-center gap-2 ml-2" ref={settingsRef}>
+            <button
+              type="button"
+              onClick={() => setSettingsOpen(!settingsOpen)}
+              className="p-2 rounded-lg bg-[#161922] border border-[#262B38] text-[#9BA3B4] hover:text-[#F0F2F5] hover:border-[#89B4FA]/40 transition-all cursor-pointer"
+              aria-label="Theme Settings"
+              title="Theme Settings"
+            >
+              <Settings className={`w-4 h-4 transition-transform duration-300 ${settingsOpen ? 'rotate-45 text-[#89B4FA]' : ''}`} />
+            </button>
+
+            {settingsOpen && (
+              <div className="absolute right-0 top-12 w-52 rounded-xl bg-[#161922]/95 backdrop-blur-xl border border-[#262B38] shadow-2xl p-2 z-50">
+                <div className="px-2.5 py-1.5 text-[10px] font-mono uppercase tracking-widest text-[#9BA3B4] border-b border-[#262B38]/60 mb-1">
+                  Theme Palette
+                </div>
+                <button
+                  type="button"
+                  onClick={() => { setTheme('obsidian'); setSettingsOpen(false); }}
+                  className={`w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-mono transition-colors cursor-pointer ${
+                    theme === 'obsidian' ? 'bg-[#89B4FA]/15 text-[#F0F2F5]' : 'text-[#9BA3B4] hover:bg-[#1C202C] hover:text-[#F0F2F5]'
+                  }`}
+                >
+                  <span className="flex items-center gap-2">
+                    <span className="w-3 h-3 rounded-full bg-[#89B4FA] border border-white/20"></span>
+                    Pastel Obsidian
+                  </span>
+                  {theme === 'obsidian' && <Check className="w-3.5 h-3.5 text-[#89B4FA]" />}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setTheme('mocha'); setSettingsOpen(false); }}
+                  className={`w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-mono transition-colors cursor-pointer mt-0.5 ${
+                    theme === 'mocha' ? 'bg-[#89B4FA]/15 text-[#F0F2F5]' : 'text-[#9BA3B4] hover:bg-[#1C202C] hover:text-[#F0F2F5]'
+                  }`}
+                >
+                  <span className="flex items-center gap-2">
+                    <span className="w-3 h-3 rounded-full bg-[#D4A373] border border-white/20"></span>
+                    Coffee / Mocha
+                  </span>
+                  {theme === 'mocha' && <Check className="w-3.5 h-3.5 text-[#89B4FA]" />}
+                </button>
+              </div>
+            )}
+          </div>
 
           {/* Mobile Drawer Trigger Button */}
           <div className="lg:hidden flex items-center flex-shrink-0">

@@ -6,6 +6,14 @@
   color-scheme: dark;
 }
 
+html[data-theme="mocha"] {
+  filter: sepia(0.28) hue-rotate(-14deg) saturate(0.95) brightness(0.97);
+}
+
+html[data-theme="mocha"] img {
+  filter: sepia(0) hue-rotate(14deg) saturate(1.05);
+}
+
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background-color: #0F1117;

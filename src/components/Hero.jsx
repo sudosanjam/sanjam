@@ -34,16 +34,25 @@ export default function Hero({ onNavigate }) {
               <span className="text-[#89B4FA]">SECURITY ENGINEERING</span>
             </div>
 
-            {/* Main Headline */}
-            <div className="space-y-2">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#F0F2F5] leading-none">
-                SANJAM <span className="text-[#89B4FA] drop-shadow-[0_0_25px_rgba(137,180,250,0.3)]">BHARDWAJ</span>
-              </h1>
-              <div className="text-xl sm:text-2xl font-bold text-[#F0F2F5] pt-1">
-                Cybersecurity Enthusiast & IT Student
+            {/* Main Headline with Aesthetic Portrait */}
+            <div className="flex flex-col sm:flex-row sm:items-center gap-5 pt-1">
+              <div className="relative flex-shrink-0 w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border border-[#262B38] bg-[#161922] shadow-[0_8px_30px_rgba(137,180,250,0.12)] ring-1 ring-white/10">
+                <img
+                  src="/images/profile.jpg"
+                  alt="Sanjam Bhardwaj"
+                  className="w-full h-full object-cover object-top"
+                />
               </div>
-              <div className="text-sm sm:text-base font-mono text-[#9BA3B4] font-medium">
-                Security Engineering · Linux & Bash · Networking & DBMS · Python
+              <div className="space-y-1.5">
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#F0F2F5] leading-none">
+                  SANJAM <span className="text-[#89B4FA] drop-shadow-[0_0_25px_rgba(137,180,250,0.3)]">BHARDWAJ</span>
+                </h1>
+                <div className="text-xl sm:text-2xl font-bold text-[#F0F2F5] pt-0.5">
+                  Cybersecurity Enthusiast & IT Student
+                </div>
+                <div className="text-sm sm:text-base font-mono text-[#9BA3B4] font-medium">
+                  Security Engineering · Linux & Bash · Networking & DBMS · Python
+                </div>
               </div>
             </div>
 

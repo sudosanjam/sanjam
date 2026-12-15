@@ -4,6 +4,30 @@ import { GithubIcon } from './Icons';
 
 const FEATURED_REPOS = [
   {
+    name: "LANShare",
+    url: "https://github.com/sudosanjam/LANShare",
+    description: "Fast, privacy-focused, zero-cloud local-network sharing utility for Windows and LAN devices with real-time WebSocket sync and system tray controls.",
+    tech: ["Python", "FastAPI", "WebSockets", "SQLite (WAL)"],
+    tag: "Local-First LAN",
+    badge: "Latest"
+  },
+  {
+    name: "Morphix",
+    url: "https://github.com/sudosanjam/Morphix",
+    description: "Universal offline file conversion, optimization, and document processing suite with PDF Dark Mode, Web GUI, and CLI.",
+    tech: ["Python 3", "FastAPI", "Pillow", "pypdf"],
+    tag: "Offline Suite",
+    badge: "Web GUI & CLI"
+  },
+  {
+    name: "Vault",
+    url: "https://github.com/sudosanjam/Vault",
+    description: "Local-first personal knowledge graph system storing notes as plaintext Markdown with YAML frontmatter and zero cloud dependencies.",
+    tech: ["TypeScript", "React", "Python", "Markdown"],
+    tag: "Knowledge Graph",
+    badge: "Local-First"
+  },
+  {
     name: "wireless-analyzer",
     url: "https://github.com/sudosanjam/wireless-analyzer",
     description: "Kali Linux-first passive wireless signal observation & environmental analysis platform featuring a 100% offline-first local web dashboard.",
