@@ -16,7 +16,7 @@ export default function Hero({ onNavigate }) {
   };
 
   return (
-    <section id="home" className="relative min-h-[85vh] pt-32 pb-16 flex items-center justify-center bg-grid-pattern">
+    <section id="home" className="relative min-h-[85vh] pt-24 sm:pt-32 pb-12 sm:pb-16 flex items-center justify-center bg-grid-pattern overflow-x-clip">
       {/* Ambient background glow */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-[#89B4FA]/5 rounded-full blur-3xl pointer-events-none -z-10"></div>
       
@@ -27,15 +27,17 @@ export default function Hero({ onNavigate }) {
           <div className="lg:col-span-7 space-y-6">
             
             {/* Minimalist Top Status Pill */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#161922] border border-[#262B38] text-xs font-mono">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#94E2D5] animate-pulse"></span>
-              <span className="text-[#F0F2F5] font-medium">B.TECH CSE (IoT · CYBERSEC · BCT)</span>
-              <span className="text-[#9BA3B4]">•</span>
-              <span className="text-[#89B4FA]">SECURITY ENGINEERING</span>
+            <div className="flex justify-center sm:justify-start">
+              <div className="inline-flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-1 px-3 py-1.5 rounded-full bg-[#161922] border border-[#262B38] text-[10px] sm:text-xs font-mono max-w-full text-center">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#94E2D5] animate-pulse flex-shrink-0"></span>
+                <span className="text-[#F0F2F5] font-medium">B.TECH CSE (IoT · CYBERSEC · BCT)</span>
+                <span className="text-[#9BA3B4] hidden xs:inline">•</span>
+                <span className="text-[#89B4FA]">SECURITY ENGINEERING</span>
+              </div>
             </div>
 
             {/* Main Headline with Aesthetic Portrait */}
-            <div className="flex flex-col sm:flex-row sm:items-stretch gap-5 pt-1">
+            <div className="flex flex-col sm:flex-row items-center sm:items-stretch gap-5 pt-1 text-center sm:text-left">
               <div className="flex flex-col items-center justify-between flex-shrink-0 w-28 sm:w-32">
                 <div className="w-full h-1 rounded-full bg-gradient-to-r from-[#89B4FA] to-[#94E2D5] opacity-80 mb-2"></div>
                 <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border border-[#262B38] bg-[#161922] shadow-[0_8px_30px_rgba(137,180,250,0.12)] ring-1 ring-white/10">
@@ -71,7 +73,7 @@ export default function Hero({ onNavigate }) {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 sm:gap-4 pt-2">
               <button
                 type="button"
                 onClick={() => scrollTo('projects')}
@@ -91,7 +93,7 @@ export default function Hero({ onNavigate }) {
             </div>
 
             {/* Social Channels & Quick Info */}
-            <div className="flex items-center gap-6 pt-4 border-t border-[#262B38]/80 text-xs font-mono text-[#9BA3B4]">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-6 gap-y-3 pt-4 border-t border-[#262B38]/80 text-xs font-mono text-[#9BA3B4]">
               <a 
                 href="https://github.com/sudosanjam" 
                 target="_blank" 
